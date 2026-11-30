@@ -363,7 +363,7 @@ The following table lists the properties that the ServiceNow Tickets connector i
 | ConfigurationItem | | A reference to the specific piece of item or service affected that the ticket relates to. | Query, Retrieve, Search |
 | Description `[Content]` | | Description for the item | Search |
 | DueDate | | The date by which the ticket should be resolved | Query, Retrieve |
-| EntityType | | Entity Type of the item such as incidents, change request, and so on. | Query, Refine, Retrieve | 
+| EntityType | | The display value of the ticket type, such as Incident, Requested Item, and so on. | Query, Refine, Retrieve | 
 | FollowUp | |  A field used to schedule a follow-up action or reminder for the ticket. | Query, Retrieve |
 | IconUrl   | `IconUrl` | Icon URL that represents the ticket's type. | Retrieve |
 | ItemCategoryPath | | The path of the item's category | Query, Refine, Retrieve |
@@ -378,6 +378,7 @@ The following table lists the properties that the ServiceNow Tickets connector i
 | ShortDescription   | `Title` | The title of the item that you want to be shown in search and other experiences. | Retrieve, Search |
 | Status | | The current state of the ticket in its lifecycle, such as "New," "In Progress," or "Closed." | Query, Refine, Retrieve |
 | Subcategory | | A more specific classification within the main category, like "Laptop" under "Hardware." | |
+| SysClassName | | The ServiceNow table identifier from `sys_class_name`, such as `incident` or `sc_req_item`. | Query, Refine, Retrieve | 
 | SysCreatedBy   | `Created by` | Name of the person who created the item in the data source. |  Query, Retrieve |
 | SysCreatedOn   | `Created date time` | Date and time that the item was created in the data source. |  Query, Retrieve |
 | SysId | | The unique 32-character ID for the ticket record, used for back-end identification | |
@@ -391,7 +392,7 @@ To define a custom expression for the **AccessURL** property:
 
 1. On the **Content** tab, go to **Manage properties**.
 1. In the **Properties** table, select the **AccessURL** property.
-1. In the side panel, under **Default expression**, enter your custom expression in the **New default expression** field. Use `${PropertyName}` syntax for dynamic values. For example: `https://instancedomain.service-now.com/esc?id=ticket&table=${EntityType}&sys_id=${SysId}&view=sp`.
+1. In the side panel, under **Default expression**, enter your custom expression in the **New default expression** field. Use `${PropertyName}` syntax for dynamic values. For the `table` parameter, use `SysClassName`. For example: `https://instancedomain.service-now.com/esc?id=ticket&table=${SysClassName}&sys_id=${SysId}&view=sp`.
 1. **Select Save changes**.
 1. To preview the result, select **Preview data** and scroll to the customized property.
 
