@@ -161,7 +161,7 @@ Copilot uses an OAuth 2.0 authorization code grant to sign users in to ServiceNo
 1. Copy the integration's **client ID** and **client secret**, and share them securely with your Microsoft 365 administrator.
 
 > [!IMPORTANT]
-> Enter the redirect URL exactly as shown, with no typo or trailing slash. The redirect URL is the callback endpoint where ServiceNow returns the authorization code to Microsoft after the user signs in, so Microsoft can complete authentication and obtain an access token. Copilot completes sign-in through the Microsoft 365 platform's shared OAuth service, so the redirect URL points to `teams.microsoft.com` for every Copilot experience, not only Teams. You don't need to register anything in the Teams Developer Portal. For more information, see [Troubleshoot MCP and API plugin authentication](https://learn.microsoft.com/en-us/plugins/plugin-authentication-troubleshooting).
+> Enter the redirect URL exactly as shown, with no typo or trailing slash. The redirect URL is the callback endpoint where ServiceNow returns the authorization code to Microsoft after the user signs in, so Microsoft can complete authentication and obtain an access token. Copilot completes sign-in through the Microsoft 365 platform's shared OAuth service, so the redirect URL points to `teams.microsoft.com` for every Copilot experience, not only Teams. You don't need to register anything in the Teams Developer Portal. For more information, see [Troubleshoot MCP and API plugin authentication](/plugins/plugin-authentication-troubleshooting).
 
 If sign-in fails, first check the redirect URL, the auth scope, and the token format.
 
@@ -255,7 +255,7 @@ For Microsoft's privacy practices, see the [Microsoft Privacy Statement](https:/
 | Copilot doesn't use ServiceNow for a relevant prompt | The user hasn't signed in, or the prompt doesn't clearly relate to ServiceNow. | Confirm the user signed in through the connector. Start a new conversation, or mention ServiceNow in the prompt. |
 | Missing data or permission errors | The user's ServiceNow roles or ACLs don't allow access to the records. | Confirm the user's roles, ACLs, and user criteria grant access to the requested tables and records. |
 
-For additional sign-in guidance, see [Troubleshoot MCP and API plugin authentication](https://learn.microsoft.com/en-us/plugins/plugin-authentication-troubleshooting).
+For additional sign-in guidance, see [Troubleshoot MCP and API plugin authentication](/plugins/plugin-authentication-troubleshooting).
 
 ## Get support
 

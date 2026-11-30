@@ -56,7 +56,7 @@ Before you set up an admin-published FCC, make sure you have the following:
 - An MCP server that exposes the tools required by the connector, with the necessary permissions in the source system.
 
 > [!NOTE]
-> If the connector you're setting up requires an OAuth client app, register `https://teams.microsoft.com/api/platform/v1.0/oAuthRedirect` as an allowed redirect URI or authorization callback URL in the app's configuration with your OAuth provider. For more information, see [Troubleshoot MCP and API plugin authentication](https://learn.microsoft.com/en-us/plugins/plugin-authentication-troubleshooting).
+> If the connector you're setting up requires an OAuth client app, register `https://teams.microsoft.com/api/platform/v1.0/oAuthRedirect` as an allowed redirect URI or authorization callback URL in the app's configuration with your OAuth provider. For more information, see [Troubleshoot MCP and API plugin authentication](/plugins/plugin-authentication-troubleshooting).
 
 ## Set up an admin-published FCC
 
