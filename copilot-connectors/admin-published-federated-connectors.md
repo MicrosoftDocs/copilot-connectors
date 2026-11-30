@@ -113,7 +113,7 @@ The following connectors are published as admin-published FCCs. Check the connec
 |------------|------------------------------------------------------------------------------------------------------------|--------------------------------------------------|
 | Benchling  | `https://<tenant>.mcp.benchling.com/mcp`                                                                   | OAuth 2.0 with Dynamic Client Registration (DCR) |
 | [Salesforce (preview)](salesforce-admin-published-federated-connector.md) | `https://api.salesforce.com/platform/mcp/v1/platform/headless-360` | OAuth 2.0 (client ID and secret) |
-| ServiceNow | `https://<servicenowinstance>.service-now.com/sncapps/mcp-server/mcp/sn_itsm_mcp_server_itsm_default`      | OAuth 2.0 (client ID and secret)                 |
+| [ServiceNow](servicenow-admin-published-federated-connector.md) | `https://<servicenowinstance>.service-now.com/sncapps/mcp-server/mcp/sn_itsm_mcp_server_itsm_default`      | OAuth 2.0 (client ID and secret)                 |
 | Snowflake  | `https://{account}.snowflakecomputing.com/api/v2/databases/{database}/schemas/{schema}/mcp-servers/{name}` | OAuth 2.0 (client ID and secret)                 |
 
 ## Frequently asked questions

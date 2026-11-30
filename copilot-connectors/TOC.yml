@@ -711,6 +711,8 @@ items:
     items:
     - name: Salesforce (preview)
       href: salesforce-admin-published-federated-connector.md
+    - name: ServiceNow
+      href: servicenow-admin-published-federated-connector.md
   - name: Set up custom federated connectors
     href: set-up-custom-federated-connectors.md
   - name: Generate a federated connector description
