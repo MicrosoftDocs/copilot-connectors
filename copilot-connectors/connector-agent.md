@@ -77,6 +77,7 @@ When you use the recommended configuration, the connector agent instance can han
 * Windows 10, Windows Server 2016 R2, and higher versions
 * [.NET Framework 4.7.2](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net472)
 * [.NET Core Desktop Runtime 10.0 (x64)](https://dotnet.microsoft.com/download/dotnet/10.0)
+* [ASP.NET Core 10.0 Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0)
 * 8 cores, 3 GHz
 * 16-GB RAM
 * 40-GB disk space for 5 million items and 9 GB per million items after 5 million items
