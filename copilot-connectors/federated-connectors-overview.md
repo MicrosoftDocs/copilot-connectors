@@ -6,7 +6,7 @@ author: jasonjoh
 ms.author: jasonjoh
 manager: calvind
 ms.reviewer: mansipakhale
-ms.date: 11/30/2026
+ms.date: 12/03/2026
 ms.topic: overview
 ms.localizationpriority: medium
 ms.audience: Admin
@@ -56,7 +56,7 @@ Currently, federated connectors are available for the following data sources, or
 | Category | Data sources |
 | --- | --- |
 | Accounting and finance | Aiwyn Tax, Aleph, Ask the Grid, Bigdata.com, CB Insights, Clarity AI, D&B Finance Analytics, D&B Risk Analytics, Daloopa, Deaglo AI, DiligenceSquared, FactSet, Financial Filings, FinancialReports, FINTRX, Fiscal.ai, Fitch Solutions, FX Maestro, GlobalSource Partners, Intelligo, Intuit QuickBooks, Klardaten DATEV-Connector, LSEG, Mercury, Mobula, Money Forward, Moody's, Morningstar, Morningstar Credit Analytics, MT Newswires, PitchBook, PrivCo, Quartr, Reflexivity - Search, Rillet, Rogo, S&P Kensho, Savvly MCP, Square, SwitchWize Rates, Syrto, Verisk Underwriting Intelligence, Vista Finance (Trimble), Xero, Zacks, Zoho Books |
-| Collaboration | Atlassian Rovo, Cisco Workspaces, Gmail, Linear, Miro, Slack, TeamsMaestro, Trello, Zoom |
+| Collaboration | Atlassian Rovo, Cisco Workspaces, Gmail, Linear, Miro, TeamsMaestro, Trello, Zoom |
 | Content management | DocuSign, Experlogix Smart Flows, Guru, Kyber, Orbit Connector, PandaDoc, Templafy, TextMine, WorkPoint |
 | CRM | Amperity, Business Applications, Clarify, D365 Customer Insights MCP, HubSpot, Intercom, Meridian, Salesforce, Success.co, Zoho CRM |
 | Data analytics | Amass, ARC Advisory AI, Ask Rystad, AskPolly, Atlan, CData Connect AI, Cloud Factory Connector, Comscore, Contentsquare, DecisionPoint, Dovetail, EIU, Euromonitor, Forrester, GetWhys MCP, Hebbia, IBISWorld, IDC, Infor, Kpler, Mixpanel, MoSPI, Optiq Bridge US, Orion by Gravity, Oxford Economics, Polar Analytics, Pulse by PassBy, Resilinc, Roboflow, S&P Global Energy, Sight Machine, Snowflake, Statista, Synapse.org, Synthetic Data Generator - Saifs AI, Tastewise, Third Bridge, Trellis, Wolfram, Woodmac Data Intelligence |

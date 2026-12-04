@@ -7,7 +7,7 @@ ms.audience: Admin
 ms.topic: landing-page
 ms.localizationpriority: medium
 description: "Find a list of Microsoft 365 Copilot connectors built and supported by Microsoft, organized by categories, including a description and link to each connector website."
-ms.date: 11/30/2026
+ms.date: 12/03/2026
 ---
 # Microsoft-built connectors gallery
 
@@ -65,7 +65,6 @@ The following table lists the collaboration and communication connectors that ar
 | Office 365 Outlook | Microsoft | Manage email, calendar events, and contacts. | [Federated connectors overview](federated-connectors-overview.md) |
 | SendGrid | Microsoft | Send email and maintain recipient records. | [Federated connectors overview](federated-connectors-overview.md) |
 | Shortcut Story | Microsoft | Enables teams to manage agile software development projects with Shortcut. | [Shortcut Story connector](shortcut-story-overview.md) |
-| Slack | Microsoft | Access Slack data in real time through a federated connector. | [Federated connectors overview](federated-connectors-overview.md) |
 | TeleSign SMS | Microsoft | Send global text messages. | [Federated connectors overview](federated-connectors-overview.md) |
 | Trello | Microsoft | Allows organizations to enhance their project management by connecting with Trello's visual project management tools. | [Trello connector](trello-overview.md) |
 | Trello | Microsoft | Search your Trello boards, lists, cards, and workspaces. | [Federated connectors overview](federated-connectors-overview.md) |

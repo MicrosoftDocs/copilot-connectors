@@ -7,7 +7,7 @@ ms.audience: Admin
 ms.topic: landing-page
 ms.localizationpriority: medium
 description: "Find a list of Microsoft 365 Copilot connectors built and supported by partners, organized by categories, including a description and link to each connector website."
-ms.date: 11/30/2026
+ms.date: 12/03/2026
 ---
 # Partner-built connectors gallery
 
@@ -86,12 +86,6 @@ The following table lists the collaboration and communication connectors that ar
 |Mural|Mural|Enables an enterprise to bring a continuously updated copy of Mural data into an indexed database inside their Microsoft tenant. It enhances Mural's Copilot plugin to help users answer questions about mural content, summarize the content inside murals, and more. It also unlocks the ability to access murals and mural content from Microsoft Search hubs like SharePoint or the Microsoft 365 app. | [Mural connector](https://support.mural.co/s/article/Mural-s-Microsoft-Graph-connector-admin) |
 |Powtoon|Powtoon|Powtoon is a video creation platform and the Powtoon connector enables the indexing of video and content with Microsoft Graph. | [Powtoon connector](https://www.powtoon.com/integrations/) |
 |Priority Matrix|Priority Matrix|The Priority Matrix connector indexes every task and project in your account, allowing your team members to find relevant items directly from Office, Teams, and more. Access your priorities without switching context. | [Priority Matrix connector](https://sync.appfluence.com/office365/external_connector/) |
-|ServiceNow Catalog| ServiceNow | Allows your organization to list [service catalog](https://www.servicenow.com/products/it-service-automation-applications/service-catalog.html) items. These items are visible to users as per the user criteria permissions defined within your organization. After you configure the connector and index content from ServiceNow, end users can search for those catalog items in Microsoft Copilot and from any Microsoft Search client. | [ServiceNow Catalog connector](servicenow-catalog-overview.md) |
-| ServiceNow Knowledge | ServiceNow | Enables organizations to index ServiceNow knowledge base (KB) articles into Microsoft 365 Copilot and search experiences. | [ServiceNow Knowledge Copilot connector](servicenow-knowledge-overview.md) |
-|Slack|RheinInsights|Enables the Enterprise search and Microsoft 365 connector for indexing Slack. Reliably indexes public and private channels, messages, threads, and attached files. Comes with full metadata sets, advanced processing pipelines, and full support for Slack's permission model. | [Slack connector](https://www.rheininsights.com/en/connectors/slack.php) |
-|Slack|ServiceNow|Secure enterprise search connector for reliably indexing content from Slack and intelligently searching it with Microsoft Graph. It robustly indexes messages, threads, and shared files from all public channels from Slack in near real-time. | [Slack external content connector](https://www.servicenow.com/docs/bundle/zurich-platform-administration/page/administer/ai-search/concept/slack-external-content-connector.html) |
-|TeamForge|Accenture|Crawls content from a TeamForge server through its SOAP services. | [Contact Accenture](https://www.accenture.com/in-en/services/ecosystem-partners/microsoft)|
-|Trello | RheinInsights | Enables the Enterprise search and Microsoft 365 connector for indexing Trello. Reliably indexes Trello boards, cards, comments, and attachments. Comes with full metadata sets, advanced processing pipelines, and full support for Trello's permission model. | [Trello connector](https://www.rheininsights.com/en/connectors/trello.php) |
 | TeamsMaestro | MailMaestro | Access your meeting transcripts, summaries, and action items. | [Federated connectors overview](federated-connectors-overview.md) |
 | Zoom | Zoom | Access Zoom data in real time through a federated connector. | [Using the Zoom for Microsoft 365 Copilot connector](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0088547) |
 
