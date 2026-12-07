@@ -19,7 +19,7 @@ The federated Microsoft 365 Copilot connector program allows partners to submit 
 
 ## What a connector gives your customers
 
-A connector is built and certified once, and it answers everywhere the user works. Approved connectors surface content in Microsoft 365 Copilot Chat, Copilot in Excel, Cowork, and the Researcher agent, with Word and PowerPoint coming soon. You don't integrate per surface and you don't maintain a separate path for each experience; your content follows the user into whichever surface they open.
+A connector is built and certified once, and it answers everywhere the user works. Approved connectors surface content in Microsoft 365 Copilot Chat, Copilot in Excel, Copilot in Word, Cowork, and the Researcher agent, with PowerPoint coming soon. You don't integrate per surface and you don't maintain a separate path for each experience; your content follows the user into whichever surface they open.
 
 ## Example scenarios by domain
 
@@ -71,7 +71,7 @@ Partner Center validates your inputs and flags missing items before the submissi
 
 ## Test before you submit
 
-Test the connector end to end before certification rather than after. Exercise every tool you declared against the same test account you hand to reviewers, confirm each one returns results for the sample prompts you plan to ship, and check the behavior in more than one surface, since the same connector answers in Chat, Excel, Cowork, and the Researcher agent. Supply at least three prompts with their expected responses: reviewers use them, and they double as your own regression set.
+Test the connector end to end before certification rather than after. Exercise every tool you declared against the same test account you hand to reviewers, confirm each one returns results for the sample prompts you plan to ship, and check the behavior in more than one surface, since the same connector answers in Chat, Excel, Word, Cowork, and the Researcher agent. Supply at least three prompts with their expected responses: reviewers use them, and they double as your own regression set.
 
 ## Common points of confusion
 
@@ -80,7 +80,7 @@ If you come from declarative agent development, these distinctions are worth rea
 | What you might have heard | How it actually works |
 |---|---|
 | The declarative agent plugin manifest and the agent connector manifest are the same file. | They aren't interchangeable. A declarative agent plugin and an agent connector are different artifacts, and each has its own manifest and its own submission path. |
-| Plugins only work in Cowork. | A published connector answers across Chat, Excel, Cowork, and Researcher, with Word and PowerPoint coming soon. You don't publish separately for each surface. |
+| Plugins only work in Cowork. | A published connector answers across Chat, Excel, Word, Cowork, and Researcher, with PowerPoint coming soon. You don't publish separately for each surface. |
 | Publishing to the Microsoft Store replaces the admin center path. | It doesn't. The Microsoft 365 admin center experience is generally available and isn't being withdrawn. Store submission is an additional route. |
 | My connector is published, but a customer's users can't see it. | Availability is controlled by the customer's admin settings: **Agent and plugin access**, **User access**, and staged rollout. Gallery availability can also differ by cloud (for example, GCC). See [Manage federated connectors](manage-federated-connectors.md). |
 | There's no way to try an app before publishing it. | Sideload a signed package onto pilot devices first. See [Test by sideloading](/windows/application-management/sideload-apps-in-windows). |
