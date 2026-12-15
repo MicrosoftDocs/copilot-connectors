@@ -668,6 +668,8 @@ items:
       href: connector-agent-releases.md
   - name: Staged rollout
     href: staged-rollout.md
+  - name: Authoritative connections
+    href: authoritative-content-for-connectors.md
   - name: Map Entra identities
     href: map-entra-id.md
   - name: Map non-Entra identities
