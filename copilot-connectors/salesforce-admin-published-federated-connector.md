@@ -4,7 +4,7 @@ description: Set up Copilotforce, the Salesforce admin-published federated conne
 author: anirudhyadavMS
 ms.author: anirudhyadav
 ms.reviewer: mansipakhale
-ms.date: 12/08/2026
+ms.date: 12/11/2026
 ms.topic: how-to
 ms.localizationpriority: medium
 ms.audience: Admin
@@ -18,7 +18,7 @@ ms.audience: Admin
 **Audience:** Microsoft 365 administrators and Salesforce administrators.
 
 > [!NOTE]
-> The Salesforce federated connector is in public preview and uses the [Salesforce beta MCP server](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/headless-360-mcp.html).
+> The Salesforce federated connector is in public preview and uses Salesforce Hosted MCP Servers (Beta). For details, see [Salesforce Hosted MCP Servers](https://help.salesforce.com/s/articleView?id=release-notes.rn_salesforce_hosted_mcp.htm&release=264&type=5).
 
 <!-- Review before publishing: Confirm preview availability and the final Salesforce gallery name and package version. The source draft targets November 17, 2026. -->
 
@@ -26,7 +26,7 @@ ms.audience: Admin
 
 The Salesforce connector, also known as Copilotforce, brings live Salesforce CRM data and Salesforce-built skills into Microsoft 365 Copilot. Administrators configure and deploy the connector by using their existing Salesforce environment and authentication setup. Microsoft and Salesforce jointly maintain the connector, skills, and quality evaluations, so organizations don't need to build or maintain a custom integration.
 
-The connector uses the Salesforce beta Model Context Protocol (MCP) server, part of Salesforce Headless 360. Copilot uses the server's tools to discover available Salesforce operations at runtime rather than relying on a fixed list of operations.
+The connector uses Salesforce Hosted MCP Servers (Beta). Copilot uses the server's tools to discover available Salesforce operations at runtime rather than relying on a fixed list of operations.
 
 Salesforce enforces object-level permissions, field-level security, record-level sharing rules, role hierarchies, and territory-based access controls at query time. Users can access only the Salesforce data they're authorized to see.
 
@@ -36,7 +36,7 @@ This connector provides live data and skills. It doesn't replace the [Salesforce
 
 ## What users can do
 
-Users can ask Copilot to work with Salesforce data and perform administrative and development tasks in natural language. The [Headless 360 MCP server](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/headless-360-mcp.html) provides capabilities across Salesforce, not just sales workflows.
+Users can ask Copilot to work with Salesforce data and perform administrative and development tasks in natural language. The Salesforce hosted MCP server provides capabilities across Salesforce, not just sales workflows.
 
 Depending on the operations available from the server and the user's permissions, users can:
 
@@ -110,26 +110,37 @@ Some skills also use email, calendar, conversations, or documents when those sou
 Before you set up the connector, ensure you have:
 
 - Administrator access to the [Microsoft 365 admin center](https://admin.microsoft.com/) (**Copilot** > **Connectors**).
-- A Salesforce organization on a supported edition, with the Salesforce MCP server enabled.
-- Salesforce administrator permissions to create an External Client App in that organization.
-- Salesforce licenses and Microsoft 365 Copilot access for the users who use the connector.
+- A Salesforce organization on a supported edition.
+- Salesforce administrator access to Setup, to turn on **Salesforce in Microsoft Copilot (Beta)** in Salesforce Go.
+- Salesforce licenses, the **Salesforce in Microsoft Copilot User** permission set, and Microsoft 365 Copilot licenses for the users who use the connector. Salesforce doesn't provide Microsoft 365 Copilot licenses.
 
 <!-- Review before publishing: Add the Salesforce MCP server setup link and the supported Salesforce editions. -->
 
-## Step 1: Create an External Client App in Salesforce
+## Step 1: Set up Salesforce with Salesforce Go
 
-A Salesforce administrator creates an External Client App that Copilot uses for OAuth 2.0 sign-in. Configure the following settings:
+A Salesforce administrator uses Salesforce Go to prepare the Salesforce organization. Salesforce Go creates the External Client App that Copilot uses for OAuth 2.0 sign-in, so you don't need to configure it manually.
+
+1. In Salesforce Setup, open **Salesforce Go** and select **Salesforce in Microsoft Copilot (Beta)**.
+1. Select **Turn On Salesforce in Microsoft Copilot (Beta)**. Salesforce Go creates the user permission set, activates the Salesforce hosted MCP server (Beta), and creates the External Client App.
+1. Under **Manage User Access**, assign the **Salesforce in Microsoft Copilot User** permission set to the users who use the connector.
+1. Under **Finish Connecting Your External Client App**, select **Go to the ECA** and copy the **consumer key** and **consumer secret**. You need these values in Step 2.
+
+For details, see [Turn On Salesforce in Microsoft Copilot (Beta)](https://help.salesforce.com/s/articleView?id=platform.m365copilot_turn_on.htm&type=5).
+
+:::image type="content" source="media/federated-connectors/salesforce-go-copilot-setup.png" alt-text="Screenshot of Salesforce Go showing Salesforce in Microsoft Copilot (Beta) activation, Manage User Access, and Finish Connecting Your External Client App." lightbox="media/federated-connectors/salesforce-go-copilot-setup.png":::
+
+### Manual setup
+
+If Salesforce Go isn't available in your organization, ensure the Salesforce hosted MCP server is activated and users have the required permissions. Then, create an External Client App in Salesforce with the following settings:
 
 | Setting | Value |
 | --- | --- |
 | Callback URL | `https://teams.microsoft.com/api/platform/v1.0/oAuthRedirect` |
-| OAuth scopes | `mcp_api` and **Perform requests at any time (refresh_token, offline_access)** |
+| OAuth scopes | `mcp_api` and **Perform requests at any time** (`refresh_token`, `offline_access`) |
 | Security | **Require Proof Key for Code Exchange (PKCE) extension for supported authorization flows** |
 | JWT access tokens | Select **Issue JSON Web Token (JWT)-based access tokens for named users** under **Security**. |
 
-After saving the app, copy its consumer key (client ID) and consumer secret (client secret). You need these values when you create the connector.
-
-If sign-in fails, first check the callback URL, OAuth scopes, and PKCE setting.
+After you save the app, copy its consumer key and consumer secret for Step 2.
 
 ## Step 2: Create the connector in the Microsoft 365 admin center
 
@@ -139,7 +150,7 @@ If sign-in fails, first check the callback URL, OAuth scopes, and PKCE setting.
    :::image type="content" source="media/federated-connectors/salesforce-connectors-gallery.png" alt-text="Screenshot of the Microsoft 365 admin center connector gallery with the Salesforce connector highlighted." lightbox="media/federated-connectors/salesforce-connectors-gallery.png":::
 
 1. Enter the organization-specific Salesforce instance or MCP endpoint URL requested by the configuration page.
-1. Enter the client ID and client secret from [Step 1](#step-1-create-an-external-client-app-in-salesforce).
+1. Enter the consumer key (client ID) and consumer secret (client secret) from the External Client App you set up in [Step 1](#step-1-set-up-salesforce-with-salesforce-go).
 
    :::image type="content" source="media/federated-connectors/salesforce-connector-authentication.png" alt-text="Screenshot of the Salesforce connector configuration showing the MCP URL, OAuth 2.0 authentication, and client ID and client secret fields." lightbox="media/federated-connectors/salesforce-connector-authentication.png":::
 
@@ -183,7 +194,8 @@ During preview, use of the connector is subject to the Salesforce Beta Services 
 
 | Issue | Resolution |
 | --- | --- |
-| Sign-in or authorization error | Check the External Client App's callback URL, `mcp_api` and `refresh_token`/`offline_access` scopes, and PKCE setting. Confirm the client ID and client secret in the connector configuration. |
+| Sign-in or authorization error | Confirm that you complete all required steps in Salesforce Go, and that the client ID and client secret in the connector match the External Client App's consumer key and consumer secret. If you set up the app manually, check its callback URL, `mcp_api` and `refresh_token` / `offline_access` scopes, and PKCE setting. |
+| User can't access Salesforce after setup | Confirm the user is assigned the **Salesforce in Microsoft Copilot User** permission set. In Salesforce Go, check **Manage User Access**. |
 | Connector not visible to a user | Confirm the user is in the selected audience, and allow up to 30 minutes after creation. |
 | Copilot doesn't use Salesforce for a relevant prompt | Confirm the user signed in through the connector and the prompt relates to Salesforce data. Try starting a new conversation. |
 | Two Salesforce entries appear | The older Salesforce MCP listing might also be enabled. Use the entry named **Salesforce** and consider disabling the older listing. |
