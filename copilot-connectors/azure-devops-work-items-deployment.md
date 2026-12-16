@@ -7,20 +7,20 @@ ms.reviewer: vivg
 audience: Admin
 ms.audience: Admin
 ms.topic: how-to
-ms.date: 03/09/2026
+ms.date: 12/02/2026
 ms.localizationpriority: Medium
 description: "Find information about how to deploy the Azure DevOps Work Items Copilot connector in the Microsoft 365 admin center, including prerequisites, configuration steps, and customization options."
 ---
 
 # Deploy the Azure DevOps Work Items connector
 
-The Azure DevOps Work Items connector indexes work items - such as user stories, tasks, bugs, and features - from your Azure DevOps Services organization into Microsoft 365. This guide describes the steps to deploy and customize the connector.
+The Azure DevOps Work Items connector indexes work items - such as user stories, tasks, bugs, and features - from your Azure DevOps Services organization into Microsoft 365. Use this guide to configure authentication, create the connection in the Microsoft 365 admin center, and customize connector settings.
 
 For Azure DevOps configuration information, see [Set up the Azure DevOps environment for connector ingestion](azure-devops-work-items-admin-setup.md).
 
 ## Prerequisites
 
-Before you deploy the Azure DevOps Work Items connector, make sure that the Azure DevOps environment is configured in your organization, and that you meet the following prerequisites:
+Before you deploy the Azure DevOps Work Items connector, have the Azure DevOps admin complete [admin setup](azure-devops-work-items-admin-setup.md) to prepare the crawl account and project access. Make sure that you meet the following prerequisites:
 
 - You must be a Microsoft 365 admin.
 - You identified the Azure DevOps organization to index.
@@ -40,40 +40,31 @@ The display name is used to identify references in Copilot responses to help use
 
 ### Set instance URL
 
-Provide your Azure DevOps organization name. The Azure DevOps organization name is the segment after `https://dev.azure.com/`. For example:
+Enter your Azure DevOps organization name. For example:
 
-- URL: `https://dev.azure.com/contoso`
+- URL: `https://dev.azure.com/contoso` or `https://contoso.visualstudio.com`
 - Organization: `contoso`
 
 Only the organization name is required—don't provide the full URL.
 
 ### Choose authentication type
 
-To sync work items from Azure DevOps, choose one of the supported authentication methods and complete the required setup:
+To sync work items from Azure DevOps, choose one of the supported authentication methods and complete its configuration steps. Use the same method and crawl account identified during [admin setup](azure-devops-work-items-admin-setup.md#identify-the-crawl-account):
 
 - **Federated Credential (recommended)** - Uses a service principal to crawl content.
 - **Microsoft Entra ID OAuth** - Uses the signed‑in Microsoft 365 admin account.
 
 #### Federated Credential (recommended)
 
-Federated Credential uses a Microsoft‑published enterprise application as the crawl service account. You must grant this service principal the necessary permissions in Azure DevOps.
+Federated Credential uses **Graph Connector Federated Credential App** to read work items. You don't need to create your own app registration or client secret. Complete this section, then continue to [Roll out](#roll-out).
 
 ##### Confirm that the service principal app is provisioned
 
-1. Go to the [Microsoft Entra admin center](https://entra.microsoft.com/).
-2. Search for **Graph Connector Federated Credential App** or use the app ID: `933838e2-bec1-440f-a634-9363c82e5b6d`.
-3. If the app isn’t provisioned, open the Copilot connectors page in the Microsoft 365 admin center. Provisioning can take several hours.
+**Graph Connector Federated Credential App** must be available in your tenant. If you didn't prepare the application during admin setup, follow [Identify the crawl account](azure-devops-work-items-admin-setup.md#identify-the-crawl-account) before continuing.
 
 ##### Grant the Microsoft Entra app access to Azure DevOps projects
 
-Grant the service principal access to the Azure DevOps projects you want to index.
-
-1. Go to [Azure DevOps](https://dev.azure.com/) and select the organization.
-2. Select **Organization settings**.
-3. In the left pane, under **General**, select **Users**.
-4. Select **Add users**.
-5. In **Users or Service Principals**, enter the app ID: `933838e2-bec1-440f-a634-9363c82e5b6d`.
-6. Assign the **Basic** access level, select the projects to index, and add the app to the **Project Administrators** group (or an equivalent group). Clear the option to send an email invitation.
+The application must have **Basic** access and permissions for the projects to index. If you didn't assign this access during admin setup, follow [Grant Azure DevOps access to the crawl account](azure-devops-work-items-admin-setup.md#grant-azure-devops-access-to-the-crawl-account) before continuing.
 
 ##### Configure Federated Credential authentication
 
@@ -81,26 +72,18 @@ Select **Federated Credential** as the authentication type and authenticate when
 
 #### Microsoft Entra ID OAuth
 
-Microsoft Entra ID OAuth uses the signed‑in Microsoft 365 admin account as the crawl service account. To allow the connector to access Azure DevOps and update work items, grant the required permissions.
+Microsoft Entra ID OAuth uses the signed-in Microsoft 365 admin account to crawl work items. **The account must have [Read access](azure-devops-work-items-admin-setup.md#grant-azure-devops-access-to-the-crawl-account) to the Azure DevOps projects being indexed.** Configuring the OAuth application might also require assistance from a Microsoft Entra administrator to register the application and grant admin consent.
 
 ##### Confirm that your Azure DevOps organization is connected to Microsoft Entra
 
-The connector can only index work items from an Azure DevOps organization that’s linked to your tenant’s Microsoft Entra ID.
-
-1. Go to [Azure DevOps](https://dev.azure.com/) and select the organization.
-2. Select **Organization settings**.
-3. In the left pane, under **General**, select **Microsoft Entra**.
-4. Confirm that the organization is connected to your tenant’s Microsoft Entra account.
-
-> [!NOTE]
-> The admin who creates the connection must have **Read** access to the relevant project.
+The Azure DevOps organization must be connected to the same Microsoft Entra tenant as your Microsoft 365 organization. If you didn't check this condition during admin setup, follow [Enable API access](azure-devops-work-items-admin-setup.md#enable-api-access) before continuing.
 
 ##### Create an app in Microsoft Entra ID
 
 1. Sign in to the [Azure portal](https://portal.azure.com) with admin credentials.
 2. Go to **Microsoft Entra ID** > **Identity** > **Applications** > **App registrations**, then select **New registration**.
 3. Enter a name for the app and select **Register**.
-4. Note the **Application (client) ID**—you use it to grant project access in Azure DevOps.
+4. Note the **Application (client) ID**—enter it in the Microsoft 365 admin center to identify the OAuth app.
 
 ##### Configure API permissions
 
@@ -133,11 +116,17 @@ The connector can only index work items from an Azure DevOps organization that�
 3. Choose an expiration period and create the secret.
 4. Copy the **Value** of the secret and store it securely. You can't view it again after you leave the page.
 
-Use the client secret and the application (client) ID when you configure the connector in the Microsoft 365 admin center.
+Provide the application (client) ID and client secret **value** securely to the Microsoft 365 admin who authenticates the connector.
 
 ##### Authenticate the Microsoft Entra app with a crawl account
 
-When you're signed in as an admin, the Microsoft Entra app is automatically authenticated via single sign-on. Microsoft Entra ID issues an access token to the app, which includes the user's identity and the delegated permissions you granted. The app can access only the data and actions that the signed-in admin user is authorized to access.
+1. In the Microsoft 365 admin center, select **Microsoft Entra ID OAuth**.
+1. Enter the application (client) ID and client secret **value**.
+1. Complete sign-in with the Microsoft 365 admin account that you granted access to in Azure DevOps. If the browser selects a different account automatically, switch to the prepared account.
+
+If you're already signed in with that Microsoft 365 admin account, the app can be authenticated through single sign-on. Microsoft Entra ID issues an access token to the app, which includes the user's identity and the delegated permissions granted to the app. The app can access only the data and actions that the signed-in Microsoft 365 admin user is authorized to access in Azure DevOps.
+
+After authentication, continue to [Roll out](#roll-out).
 
 ### Roll out
 
@@ -177,7 +166,7 @@ If you choose **Visible to everyone**, indexed data appears in the search result
 
 #### Map identities
 
-Identity mapping ensures that Azure DevOps identities map correctly to Microsoft Entra ID users. The connector uses delegated access and automatically aligns identities through the signed-in Microsoft 365 admin account.
+Identity mapping ensures that Azure DevOps identities map correctly to Microsoft Entra ID users. This mapping applies to both authentication methods.
 
 ### Customize content settings
 
@@ -222,4 +211,3 @@ For more information, see [Guidelines for crawl settings](/microsoft-365/copilot
 - [Azure DevOps Work Items connector overview](azure-devops-work-items-overview.md)
 - [Troubleshoot issues with the Azure DevOps Work Items connector](azure-devops-work-items-troubleshooting.md)
 - [Set up Copilot connectors in the Microsoft 365 admin center](/microsoft-365/copilot/connectors/deployment-overview)
-

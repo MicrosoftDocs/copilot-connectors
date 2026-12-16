@@ -586,7 +586,7 @@ items:
       items:
       - name: Setup
         href: unily-intranet-connector.md
-    - name: Veeva On-Premises
+    - name: Veeva On-Premises (preview)
       items:
       - name: Overview
         href: veeva-onpremise-overview.md
@@ -704,14 +704,27 @@ items:
   items:
   - name: Overview
     href: federated-connectors-overview.md
+  - name: Static IP for MCP & FCC - Using APIM
+    href: federated-connectors-network-requirements.md
   - name: Manage federated connectors
     href: manage-federated-connectors.md
+  - name: Admin-published federated connectors
+    href: admin-published-federated-connectors.md
+    items:
+    - name: Salesforce (preview)
+      href: salesforce-admin-published-federated-connector.md
+    - name: ServiceNow
+      href: servicenow-admin-published-federated-connector.md
   - name: Set up custom federated connectors
     href: set-up-custom-federated-connectors.md
+  - name: Generate a federated connector description
+    href: generate-custom-connector-description.md
   - name: Submit a federated connector
     href: submit-federated-connector.md
   - name: Terms and conditions
     href: /legal/m365-copilot-fcc-connectors/federated-connectors-terms?toc=/microsoft-365/copilot/connectors/toc.json&bc=/microsoft-365/copilot/connectors/breadcrumb/m365-copilot-connectors/toc.json
+- name: Connectors in Work IQ APIs
+  href: connectors-in-work-iq-apis.md
 - name: Configure Microsoft 365 Copilot extension
   href: copilot-extension.md
 - name: Manage connections

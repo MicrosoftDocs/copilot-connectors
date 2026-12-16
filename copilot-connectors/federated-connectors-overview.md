@@ -6,7 +6,7 @@ author: jasonjoh
 ms.author: jasonjoh
 manager: calvind
 ms.reviewer: mansipakhale
-ms.date: 09/25/2026
+ms.date: 12/03/2026
 ms.topic: overview
 ms.localizationpriority: medium
 ms.audience: Admin
@@ -23,9 +23,6 @@ Where a connector provides the tools, Copilot can also create, update, or delete
 Federated connectors can be Microsoft-published or submitted by partners to Microsoft for approval and publication in the Connectors Gallery.
 
 By using federated connectors, organizations can extend Copilot to work seamlessly with their existing tools and data to unlock more relevant and timely insights across their workflows.
-
-> [!NOTE]
-> Support for write, update, and delete actions begins rolling out in early October 2026. For availability by Copilot experience, see [Write, update, and delete actions](#write-update-and-delete-actions-coming-soon).
 
 ## What are federated connectors?
 
@@ -58,22 +55,22 @@ Currently, federated connectors are available for the following data sources, or
 
 | Category | Data sources |
 | --- | --- |
-| Accounting and finance | Aiwyn Tax, CB Insights, Clarity AI, DiligenceSquared, FactSet, FinancialReports, Fiscal.ai, Klardaten DATEV-Connector, LSEG, Mercury, Money Forward, Moody's, Morningstar, MT Newswires, PrivCo, Quartr, Syrto, Xero, Zacks, Zoho Books |
-| Collaboration | Gmail, Linear, Miro, TeamsMaestro, Trello |
-| Content management | PandaDoc, Templafy, TextMine |
-| CRM | Clarify, HubSpot |
-| Data analytics | ARC Advisory AI, Ask Rystad, AskPolly, Contentsquare, DecisionPoint, EIU, IDC, Mixpanel, MoSPI, Polar Analytics, Pulse by PassBy, Resilinc, S&P Global Energy, Statista, Wolfram |
-| Site design | Canva, Cloudinary, Excalidraw, Mobbin, Webflow |
-| IT management tools | Apify, Clerk, Context7, Enosix, GoDaddy, GraphOS MCP Tools, Hugging Face, Jam, pg-aiguide |
-| Training and tutorial | Article Galaxy, Articulate, Articulate EU, Autodesk Product Help, Microsoft Learn, Padlet, Scite, Siemens |
-| Files and documents | Box |
-| Health and life sciences | BioRender, Consensus, Cortellis Regulatory Intelligence, NyquistAI, PopHIVE, SciLeads, Smarts.bio |
-| Legal + HR and recruiting | BoardWise, Courtroom5, Descrybe Legal Engine, Dice, DirectCase Legal Search, Everlaw, Gusto, Harvey, Harvey AU, Harvey EU, iManage Work, Lawstronaut, Legal Data Hunter, Relativity, ZipRecruiter |
-| IT service management tools | Cloudflare, Malwarebytes |
-| Reference | AllTrails, Fibre2Fashion, Granted, Kindora Funder Discovery, Melon, SiteTrax.io, Tavily |
-| Productivity | DeepL MCP, Fellow.ai, Fireflies, Goodnotes, Google Calendar, Google Contacts, Granola, Mem, Memoket, Notion, Taskrabbit Booking Assistance |
-| Project management | Asana, awork, Dotted, Flow Studio Cowork, Make, monday.com, Quire |
-| Sales and marketing | Adobe Journey Optimizer, Ahrefs, Crossbeam, Customer.io, Grain, HG Insights, Local Falcon, MailerLite |
+| Accounting and finance | Aiwyn Tax, Aleph, Ask the Grid, Bigdata.com, CB Insights, Clarity AI, D&B Finance Analytics, D&B Risk Analytics, Daloopa, Deaglo AI, DiligenceSquared, FactSet, Financial Filings, FinancialReports, FINTRX, Fiscal.ai, Fitch Solutions, FX Maestro, GlobalSource Partners, Intelligo, Intuit QuickBooks, Klardaten DATEV-Connector, LSEG, Mercury, Mobula, Money Forward, Moody's, Morningstar, Morningstar Credit Analytics, MT Newswires, PitchBook, PrivCo, Quartr, Reflexivity - Search, Rillet, Rogo, S&P Kensho, Savvly MCP, Square, SwitchWize Rates, Syrto, Verisk Underwriting Intelligence, Vista Finance (Trimble), Xero, Zacks, Zoho Books |
+| Collaboration | Atlassian Rovo, Cisco Workspaces, Gmail, Linear, Miro, TeamsMaestro, Trello, Zoom |
+| Content management | DocuSign, Experlogix Smart Flows, Guru, Kyber, Orbit Connector, PandaDoc, Templafy, TextMine, WorkPoint |
+| CRM | Amperity, Business Applications, Clarify, D365 Customer Insights MCP, HubSpot, Intercom, Meridian, Salesforce, Success.co, Zoho CRM |
+| Data analytics | Amass, ARC Advisory AI, Ask Rystad, AskPolly, Atlan, CData Connect AI, Cloud Factory Connector, Comscore, Contentsquare, DecisionPoint, Dovetail, EIU, Euromonitor, Forrester, GetWhys MCP, Hebbia, IBISWorld, IDC, Infor, Kpler, Mixpanel, MoSPI, Optiq Bridge US, Orion by Gravity, Oxford Economics, Polar Analytics, Pulse by PassBy, Resilinc, Roboflow, S&P Global Energy, Sight Machine, Snowflake, Statista, Synapse.org, Synthetic Data Generator - Saifs AI, Tastewise, Third Bridge, Trellis, Wolfram, Woodmac Data Intelligence |
+| Site design | Canva, Cloudinary, Excalidraw, Figma, IcePanel, Mobbin, Trimble SketchUp, Webflow, Wix, WordPress.com |
+| IT management tools | Apify, Clerk, Context7, emem, Enosix, GitHub, GoDaddy, GraphOS MCP Tools, Hugging Face, Jam, Microsoft 365 Admin Center, MongoDB, OneIQ ICG, pg-aiguide, Windows 365 |
+| Training and tutorial | Article Galaxy, Articulate, Articulate EU, Autodesk Product Help, getAbstract, Guidde, Learn365, Learnster, Microsoft Learn, Padlet, QuizFlight, Scite, Siemens |
+| Files and documents | Box, Dropbox, Egnyte, lumin, PDF4me |
+| Health and life sciences | Benchling, Biomni Lab, BioRender, CAS Connections, ClinicalTrials.gov, CMS Coverage, CMS Drug Data, CMS NPI Registry, Consensus, Cortellis Regulatory Intelligence, EDEN by Basecamp Research, FDA Safety (openFDA), Inductive Bio, Maven Bio, NyquistAI, Open Targets, PopHIVE, SciLeads, Smarts.bio |
+| Legal + HR and recruiting | Backdocket for Microsoft 365 Copilot, Bloomberg Law, BoardWise, Clarivate IPOne CompuMark Trademarks, Courtroom5, Darwinbox, DeepJudge, Descrybe Legal Engine, Dice, DirectCase Legal Search, Everlaw, Gusto, Harvey, Harvey AU, Harvey EU, iManage Work, Juro, Laki.ai, LAWGUE, Lawstronaut, Legal Data Hunter, LegalZoom, Legora, Litera, Midpage Legal Research, NetDocuments US, Patent Connector, Red Judicial Legal, Relativity, Samaya AI, SeekOut, Smarter Drafter MCP, Solved Tax & Legal, Teamflect, Teamtailor, Thomson Reuters HighQ, Upwork, ZipRecruiter |
+| IT service management tools | Cloudflare, DeskDirector, Dynamics 365 Service MCP, Incident Management MCP, Malwarebytes, S360 Breeze, ServiceNow, Zoho Desk |
+| Reference | AllTrails, bioRxiv, Blackbaud, ChEMBL, DrugBank, eSIM Copilot, Fibre2Fashion, Granted, IANS MCP Connector, ICD-10 Diagnosis Codes, Kindora Funder Discovery, MedlinePlus, Melon, MSDS Chain, PubMed, RxNorm & Drug Classes (NLM), Senpilot, SiteTrax.io, Stable Baseline, Tavily, Vergabe Dashboard, Viator |
+| Productivity | Airtable, Cronofy, DeepL MCP, Eventtia MCP, Fellow.ai, Fireflies, Gamma, GoLinks, Goodnotes, Google Calendar, Google Contacts, Granola, IFTTT MCP Server Streamable, Mem, Memoket, Notion, Rhythms, SlidesGPT, Steady, Taskrabbit Booking Assistance, Zapier |
+| Project management | Asana, awork, Azure DevOps, Businessmap, Decisions, Dotted, Flow Studio Cowork, Kowalah, Make, monday.com, Nozbe, Onplana, Perdoo, Pipefy MCP, Quire, Ruddr, Sitemate, Smartsheet, Stack, Stratws, Strety, Versatile |
+| Sales and marketing | Adobe Journey Optimizer, Ahrefs, Aria, Bigmind, Bitly, Clay, Conductor, Crossbeam, Customer.io, G2, Global Database, Grain, HG Insights, Highspot, LeadIQ MCP, Local Falcon, MailerLite, Marketing Intelligence - Saifs AI, Meltwater, Seismic, Servanta, Shopify, Sprouts.ai, Windsor.ai, ZINT, ZoomInfo GTM MCP |
 
 ISVs use a single connector manifest and single publishing pipeline for all connector types. For more information, see [ISV success guidance](/partner-center/membership/isv-success).
 
@@ -82,11 +79,17 @@ The following image shows federated connectors in the **Your connections** list 
 :::image type="content" source="media/federated-connectors/your-connections-tab.png" alt-text="Screenshot of the Your connections tab in the admin center with federated connectors appearing in the list." lightbox="media/federated-connectors/your-connections-tab.png":::
 
 > [!IMPORTANT]
-> Admins control whether default federated connectors are available to their organization from the **Settings** tab in Agent 365, by using the [Allowed agent types](/microsoft-365/admin/manage/agent-settings#allowed-agent-types). When the Microsoft-published and third-party-published options are deselected, federated connectors aren't enabled by default in the tenant, including connectors released in the future, and the admin enables each connector individually. This setting replaces the tenant-wide PowerShell toggle. Tenants that previously used the cmdlet receive a Message Center post asking them to reapply the choice in the UX within a limited window, after which the cmdlet state is no longer honored. For more information, see [Manage federated connectors](manage-federated-connectors.md).
+> Admins control which federated connectors are available in their organization from **Agents** > **Settings** > **Agent and plugin access** in the Microsoft 365 admin center. Connectors are grouped by who built them: **Allow agents and plugins built by Microsoft**, **Allow agents and plugins built by your organization**, and **Allow agents and plugins built by external publishers**. When you clear an option, connectors of that type aren't available to users, including connectors released in the future. You can still turn on individual connectors from **Copilot connectors** > **Your connections**.
+>
+> **Agents** > **Settings** > **User access** also applies to connectors. It sets the maximum population of users who can use any connector, regardless of a connector's own staged rollout.
+>
+> For more information, see [Manage federated connectors](manage-federated-connectors.md).
 
 ## Admin experience and controls
 
-Microsoft-published federated connectors are enabled by default for a tenant unless admins disable them. Admins must approve partner federated connectors before enabling them for the organization. Admins can manage federated Copilot connectors in the Microsoft 365 admin center by choosing **Copilot connectors** > **Your connections**.
+Microsoft-built federated connectors are available by default when you select **Allow agents and plugins built by Microsoft** in **Agent and plugin access** and include the user in **User access**. Connectors from external publishers are available only when you select **Allow agents and plugins built by external publishers**, or when an admin turns on the individual connector.
+
+Admins can manage federated Copilot connectors in the Microsoft 365 admin center by choosing **Copilot connectors** > **Your connections**.
 
 Administrators can manage Microsoft 365 Copilot connectors, synchronized connectors, federated connectors, and supported Cowork plugins from a single location: Copilot connectors > Your connections.
 
@@ -94,9 +97,32 @@ Admins can:
 
 - View federated connectors that are available in the tenant on the **Your connections** tab, including Microsoft-published connectors and partner connectors that Microsoft approved and the admin enabled.
 - Enable or disable connectors at the tenant level.
-- Limit availability to specific Microsoft Entra ID groups by choosing **Add staging** in the **Staged Rollout** column.
-- Bulk disable all federated connectors by using [Allowed Agent Type](/microsoft-365/admin/manage/agent-settings#allowed-agent-types), and selectively enable specific federated connectors in the Microsoft 365 admin center based on organizational policies and readiness. For more information, see [Manage federated connectors](manage-federated-connectors.md).
-- Manage federated connectors from the Agent tab in the Microsoft 365 admin center portal apart from the **Copilot connectors** > **Your connections** section.
+- Limit a connector to specific users or Microsoft Entra ID groups by choosing **Add staging** in the **Staged rollout** column. Staging can't extend beyond the users allowed by **User access**.
+- Turn off connectors in bulk by publisher type in **Agents** > **Settings** > **Agent and plugin access**, then turn on specific connectors from **Your connections**.
+- Limit which users can use any agent or plugin, including connectors, in **Agents** > **Settings** > **User access**.
+
+### Which setting controls what
+
+| Control | Location | What it does for connectors |
+|---|---|---|
+| **Agent and plugin access** | **Agents** > **Settings** > **Agent and plugin access** | Allows or blocks connectors in bulk by publisher type, including future connectors. Clearing a type sets that type's connectors' staged rollout to **No users**. |
+| **User access** | **Agents** > **Settings** > **User access** | Tenant-wide ceiling on who can use any agent or plugin, including MOS connector packages. Options: **All users** (default), **Specific users or groups**, **No users**. |
+| **Enable / Disable** | **Copilot** > **Connectors** > **Your connections** | Turns an individual connector on or pauses it without removing configuration. |
+| **Staged rollout** | **Copilot** > **Connectors** > **Your connections** > **Staged rollout** | Which users or groups get an individual connector, within the **User access** population. |
+| **Tools block / unblock** | **Agents** > **Tools** | Tool-level and connector-level blocking. |
+| **Delete** | **Copilot** > **Connectors** > **Your connections** | Permanently removes a custom connector and its configuration. |
+
+A user sees a federated connector in Copilot only when all of the following are true:
+
+- The connector's publisher type is allowed in **Agent and plugin access**, or an admin turned on the connector individually.
+- The connector is enabled.
+- The user is included in **User access**.
+- The user is included in the connector's staged rollout.
+- The user has a Microsoft 365 Copilot license.
+
+**Installed for** and agent sharing settings don't apply to federated connectors.
+
+Write, update, and delete tools are part of the connector and aren't enabled separately.
 
 Write, update, and delete tools are part of the connector and aren't enabled separately.
 
@@ -106,9 +132,6 @@ The following image shows the connector pane for the HubSpot federated connector
 
 ### View a connector's tools in the admin center (Coming soon)
 
-> [!NOTE]
-> Viewing tools in the admin center isn't available for all connectors. If you encounter issues, sign in to Microsoft 365 Copilot with your user account, go to **Settings** > **Sources**, and select the connector. Then [expand **Write/Delete tools** to review individual tools and their approval settings](#review-individual-tool-permissions).
-
 For connectors that support this feature, the details page in the Microsoft 365 admin center includes a **Tools** section that lists the tools available to users in the organization, including tools that can modify or delete data. To view the tools:
 
 1. In the Microsoft 365 admin center, go to **Copilot connectors** > **Your connections** and select the federated connector.
@@ -117,7 +140,7 @@ For connectors that support this feature, the details page in the Microsoft 365 
 
 1. On the connector's details page, go to the **Tools** section and sign in to the third-party service.
 
-    Signing in to view a connector's tools in the Microsoft 365 admin center may lead to you also being signed in to that connector in Microsoft 365 Copilot.
+    Signing in to view a connector's tools in the Microsoft 365 admin center might also sign you in to that connector in Microsoft 365 Copilot.
 
     :::image type="content" source="media/federated-connectors/admin-center-tools-signed-in.png" alt-text="Screenshot of a successful sign-in to Zava, with Read/Search and Write/Delete tool counts and the All tools button." lightbox="media/federated-connectors/admin-center-tools-signed-in.png":::
 
@@ -127,6 +150,8 @@ For connectors that support this feature, the details page in the Microsoft 365 
 
 > [!NOTE]
 > The tool list reflects the permissions of the account used to sign in. Sign in by using an account that has a high level of access to the connector so you see the comprehensive list of tools.
+>
+> Viewing tools in the admin center isn't available for all connectors. If you encounter issues, sign in to Microsoft 365 Copilot with your user account, go to **Settings** -> **Sources**, and select the connector. Then expand **Write/Delete tools**. For details, see [Review individual tool permissions](#review-individual-tool-permissions).
 
 Before enabling or continuing to use a connector that exposes write, update, or delete tools, review the connector's capabilities, privacy terms, and third-party agreements against your organization's security, compliance, and acceptable-use requirements. Update user and help-desk guidance so users understand that actions are performed using their own permissions in the third-party service.
 
@@ -157,6 +182,14 @@ The following image shows how the user accesses federated connector data sources
 
 :::image type="content" source="media/federated-connectors/researcher-data-source.png" alt-text="Screenshot of federated connector data sources in Researcher." lightbox="media/federated-connectors/researcher-data-source.png":::
 
+## User experience and controls
+
+To connect and use a federated connector in Microsoft 365 Copilot Chat, follow this path: **Microsoft 365 Copilot Chat** > **...** > **Settings** > **Sources** > select a data source > **Connect**.
+
+An admin must enable the connector and make it available to users. Sign in to the data source with your own credentials, return to Copilot Chat, and enter a prompt that describes what you want to retrieve or do. Include the data source name and relevant details, such as a project or record name. For example, ask "Find the open issues for Project Alpha in my connected project-tracking tool and summarize their status." For illustrated connection steps, see [Connect to federated connectors in Copilot Chat](#connect-to-federated-connectors-in-copilot-chat).
+
+After connecting a data source, users can ask questions in a supported Copilot experience. Copilot selects relevant connector tools at runtime and uses the live results returned by the source to respond in the conversation. The source system remains the system of record, and users can access only the data their account is permitted to access.
+
 ## Dynamic tooling through MCP
 
 Dynamic tooling enables Microsoft 365 Copilot to retrieve information from connected systems and take actions in them at runtime based on a user's request.
@@ -165,7 +198,7 @@ The MCP server associated with the federated connector determines tool availabil
 
 The authenticated user's identity and permissions in the source system govern tool access. Users can only access information they're authorized to view and change data they're authorized to modify.
 
-Tools that create, update, or delete data require user approval. For confirmation options and tool permissions, see [Write, update, and delete actions](#write-update-and-delete-actions-coming-soon).
+Tools that create, update, or delete data require user approval. For confirmation options and tool permissions, see [Write, update, and delete actions](#write-update-and-delete-actions).
 
 Examples of read operations through dynamic tooling include:
 
@@ -177,7 +210,7 @@ Examples of read operations through dynamic tooling include:
 
 Dynamic tooling doesn't index external data into Microsoft 365.
 
-## Write, update, and delete actions (Coming soon)
+## Write, update, and delete actions
 
 With federated connectors, users can do more than retrieve information. When a connector provides the appropriate tools, users can ask Microsoft 365 Copilot to create, update, or delete information in a connected third-party system on their behalf. Users can complete work without leaving Copilot. For example, a user can turn an escalation email into an issue in a project-tracking tool, update a record in a customer relationship management (CRM) system, or add a comment to a ticket directly from Copilot Chat.
 
@@ -255,6 +288,10 @@ The following security and compliance features apply to federated connectors:
 - The source system enforces all permissions. Users can only access content they're authorized to view and make changes they're authorized to make in the original data source.
 - OAuth 2.0 and encrypted communication ensure secure access and authentication.
 
+## Network requirements
+
+If your MCP server restricts incoming traffic by source IP address, configure its firewall to allow the static egress IP addresses used by Microsoft 365 Copilot. Static egress is enabled by default for MCP-based federated connectors. For the address list and configuration guidance, see [Static IP addresses for MCP and federated connectors](federated-connectors-network-requirements.md).
+
 ## FAQs
 
 ### How are federated Copilot connectors different from synced Copilot connectors?
@@ -267,15 +304,19 @@ Synced connectors are supported at an organization level; federated connectors a
 
 Both federated and synced connectors can coexist in your tenant and appear together in your connector list.
 
+### Does Agent and plugin access apply to federated connectors released in the future?
 
-### Does the **Allowed plugins type** setting apply to federated connectors released in the future?
-Yes. The setting applies to connectors released after you configure it. If you deselect the **Microsoft-published** and **third-party-published** options, users can't access new connectors until an admin enables them. If you select those options, new connectors follow the default rollout behavior.
+Yes. If you clear an option, new connectors of that type aren't available to users until an admin turns them on. If the option stays selected, new connectors of that type follow the default rollout and are available to everyone included in **User access**.
 
+### Does the User access setting apply to federated connectors?
+
+Yes. **User access** in **Agents** > **Settings** covers agents and plugins, including connectors and MCP servers. If it's set to **No users** or to specific users or groups, connector-level staging can't make a connector available to anyone outside that population.
 
 ### How do ISVs publish connectors?
 
 ISVs use a single connector manifest and single publishing pipeline for all connector types.
 
+For more questions about availability, visibility, and troubleshooting, see [Set up custom federated connectors – Frequently asked questions](/microsoft-365/copilot/connectors/frequently-asked-questions).
 
 ## Related content
 

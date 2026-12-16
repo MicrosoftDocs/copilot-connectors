@@ -1,5 +1,5 @@
 ---
-ms.date: 12/15/2026
+ms.date: 10/05/2026
 title: "SharePoint Server connector overview"
 ms.author: venk
 author: venk
@@ -10,6 +10,8 @@ ms.topic: concept-article
 ms.localizationpriority: medium
 description: "Learn about the capabilities, limitations, and use cases for the SharePoint Server Microsoft 365 Copilot connector."
 ---
+
+<!-- cSpell:ignore venk srramam SPSE FMLA FINRA -->
 
 # SharePoint Server connector overview
 
@@ -44,42 +46,42 @@ The following table lists common use cases for the SharePoint Server connector.
 
 The following sample prompts show the type of queries users can issue against the SharePoint Server content in Copilot Chat.
 
-**HR**
+### HR
 
 - What are the steps for an employee to submit a Family and Medical Leave Act (FMLA) request?
 - Which HR policy documents covering compensation and benefits were revised in Q1 2026?
 - Draft a manager briefing on the rules for scheduling weekend shifts for unionized hourly employees at the Chicago plant, drawing from the collective bargaining agreement and overtime policy documents.
 
-**Legal & compliance**
+### Legal & compliance
 
 - How does our SOX compliance policy define segregation of duties for financial system access?
 - Which regulatory examination response documents relate to the Q3 2025 FINRA audit?
 - Summarize the commitments made to the regulator in the 2025 FINRA examination and identify what evidence of completion is documented in the corrective action plan.
 
-**IT operations**
+### IT operations
 
 - What are the steps to restore service after a database failover on the customer-facing API?
 - List all security hardening procedures updated after the February 2026 security audit.
 - Analyze the post-implementation review reports from last quarter and summarize recurring issues by change category, highlighting any that should be escalated to the CAB.
 
-**Operations & quality**
+### Operations and quality
 
 - How does the standard operating procedure define the line changeover process on the packaging line?
 - Which quality procedure documents were revised following the ISO 9001 surveillance audit in Q4 2025?
 - Analyze the internal audit findings against the process control plan and generate a summary of non-conforming production steps with their associated corrective procedures.
 
-**Engineering & R&D**
+### Engineering and R&D
 
 - What are the operating temperature limits specified in the design specification for the thermal management module?
 - List all design verification test reports and validation protocols revised since the design freeze in February 2026.
 - Analyze the design history file and verification test reports in SharePoint to identify open verification gaps and draft a remediation status summary by requirement.
 
-**Finance**
+### Finance
 
 - What approval thresholds does our capital expenditure policy require for business unit sign-off?
 - Summarize which business units are tracking behind plan based on the quarterly business reviews and budget variance reports in SharePoint, and list any approved cost-reduction commitments.
 
-**Executive & leadership**
+### Executive and leadership
 
 - What does the board-approved risk appetite statement say about our tolerance for cybersecurity incidents?
 - List all capital investment proposals reviewed by the steering committee in H1 2026.
