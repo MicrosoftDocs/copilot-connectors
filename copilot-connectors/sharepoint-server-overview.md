@@ -89,19 +89,24 @@ The following sample prompts show the type of queries users can issue against th
 
 ## Build agents with the SharePoint Server connector
 
-Developers can use the connector as a knowledge source in declarative agents built with [Microsoft 365 Copilot](/microsoft-365/copilot/extensibility/agent-builder) or the [Microsoft 365 Agents Toolkit](/microsoft-365/developer/overview-m365-agents-toolkit) in Visual Studio Code. By using Agents Toolkit, developers configure the knowledge source in the [declarative agent manifest](/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.6). SharePoint Server connector content isn't yet supported as a knowledge source in Microsoft Copilot Studio.
+Organizations can use this connector as a knowledge source in declarative agents built with [Agent Builder in Microsoft 365 Copilot](/microsoft-365/copilot/extensibility/agent-builder) or the [Microsoft 365 Agents Toolkit](/microsoft-365/developer/overview-m365-agents-toolkit) in Visual Studio Code. With Agent Builder, you can add an indexed SharePoint Server site URL to the agent's knowledge sources. With Agents Toolkit, developers configure the knowledge source in the [declarative agent manifest](/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.6). SharePoint Server connector content isn't supported as a knowledge source in Microsoft Copilot Studio.
 
 ### Configure SharePoint Server content for a declarative agent
 
-Before you begin, ensure your organization has configured the SharePoint Server connector and that the on-premises content is indexed and available in Microsoft 365 Copilot.
+Before you begin, make sure your organization has [configured the SharePoint Server connector](sharepoint-server-admin-setup.md) and that the on-premises content is indexed and available in Microsoft 365 Copilot.
 
-1. Open the declarative agent in Microsoft 365 Agent Builder, and then select **Configure**.
-1. Under **Add knowledge**, locate **Web search**, and then select **Add** (+).
-1. Enter the URL of the indexed SharePoint Server site that contains the content.
-1. After Agent Builder resolves the URL and adds the site under **Cloud files** > **SharePoint**, turn on **Cloud files** so the agent can use content from the configured SharePoint source.
+1. Open the declarative agent in Agent Builder in Microsoft 365 Copilot, and then select **Configure**.
+1. Under **Knowledge**, enter the indexed SharePoint Server site URL in the **Add files, meetings, chats, emails, and websites** text box.
+
+   ![Screenshot of Agent Builder Knowledge settings with an arrow highlighting the text box for entering an indexed SharePoint Server site URL.](media/sharepoint-server/sharepoint-server-add-site-url.png)
+
+1. Add the site and verify that its URL appears under **SharePoint** in the agent's **Knowledge** settings.
+
+   ![Screenshot of Agent Builder Knowledge settings with an added SharePoint Server site URL listed under SharePoint.](media/sharepoint-server/sharepoint-server-declarative-agent.png)
+
 1. Configure other knowledge sources as needed, and then preview and test the agent before you create or publish it.
 
-The agent can ground its responses in indexed content from the specified site. Source permissions continue to apply, so users receive only information they're authorized to access.
+The agent can use indexed content from the specified site to ground its responses. Access to that content follows the connection's [access permissions model](#access-permissions-model). To preserve source permissions, configure the connection for **Only people with access to the content in the data source**.
 
 ## Connector capabilities and limitations
 
