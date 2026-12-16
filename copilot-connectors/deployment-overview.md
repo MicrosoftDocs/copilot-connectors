@@ -355,15 +355,59 @@ Also consider the following:
 - System load can delay crawl start times by up to an hour.
 - If a crawl overlaps with the next scheduled crawl, the next crawl runs only if it's a different type (full or incremental).
 
-### IP firewall rules
+## IP firewall rules
 
-If your data source uses IP firewall rules, allow access to the Copilot connectors service by permitting the following IP ranges.
+If your data source uses IP firewall rules to restrict inbound traffic, add the Copilot connectors service IP ranges to your allow list so that the service can connect to your data source.
+
+> [!IMPORTANT]
+> We're adding new IP ranges to support the growth of the Copilot connectors service. The Copilot connectors service IP ranges change on **February 28, 2027**. To avoid connection failures, allow both the [current IP ranges](#current-ip-ranges) and the [new IP ranges](#new-ip-ranges) in your firewall until then. This applies to existing rules and to rules you set up before that date.
+
+
+### What you need to do
+
+| Period | Where connector traffic comes from | What to allow in your firewall |
+|---|---|---|
+| Now until 28th Feb'27 | Current IP ranges only | Current IP ranges **and** new IP ranges |
+| Starting 28th Feb'27 | New IP ranges only | New IP ranges. You can remove the current IP ranges. |
+
+
+> [!WARNING]
+> Don't replace the current IP ranges with the new IP ranges before 28th Feb'27. 
+
+> [!NOTE]
+> If you're setting up IP firewall rules for the first time before 28th Feb'27, add **both** the current and the new IP ranges.
+
+### Current IP ranges
 
 | Region | Microsoft 365 Enterprise | Microsoft 365 Government |
-| ------ | ------------------------ | ------------------------ |
+|---|---|---|
 | NAM | 52.250.92.252/30, 52.224.250.216/30 | 52.245.230.216/30, 20.141.117.64/30 |
-| EUR | 20.54.41.208/30, 51.105.159.88/30 | NA|
-| APC | 52.139.188.212/30, 20.43.146.44/30 | NA |
+| EUR | 20.54.41.208/30, 51.105.159.88/30 | Not applicable |
+| APC | 52.139.188.212/30, 20.43.146.44/30 | Not applicable |
+
+### New IP ranges
+
+#### Microsoft 365 Enterprise
+
+| Region | IPv4 ranges | IPv6 ranges |
+|---|---|---|
+| East US | 172.143.13.192/26<br>72.152.143.80/28 | 2603:1030:210:4a::640/122 |
+| West US 2 | 172.140.135.64/26<br>72.154.58.80/28<br>72.154.58.96/29 | 2603:1030:c06:35::3c0/122 |
+| West Europe | 74.144.181.64/26<br>48.209.198.16/29 | 2603:1020:206:37::40/122 |
+| Belgium Central | 74.152.27.64/26 | 2603:1020:1502:a::700/122 |
+| Southeast Asia | 4.146.109.64/26<br>57.155.170.128/29 | 2603:1040:5:25::480/122 |
+| Malaysia West | 74.156.59.128/26 | 2603:1040:1602:c::80/122 |
+
+#### Microsoft 365 Government
+
+| Region | IPv4 ranges | IPv6 ranges |
+|---|---|---|
+| US Gov Arizona | 51.55.254.64/26 | 2001:489a:3604:d::4c0/122 |
+| US Gov Texas | 57.17.75.0/26 | 2001:489a:3403:d::480/122 |
+| US Gov Virginia | 57.17.106.192/26 | 2001:489a:3103:f::2c0/122 |
+| US DoD Central | 57.17.40.192/26 | 2001:489a:3203:7::540/122 |
+| US DoD East | 52.181.74.64/26 | 2001:489a:3303:7::400/122 |
+
 ## Related content
 
 - [Prerequisites](prerequisites.md)
