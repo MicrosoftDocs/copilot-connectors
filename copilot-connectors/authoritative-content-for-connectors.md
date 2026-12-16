@@ -43,7 +43,7 @@ Use authoritative content to:
 For example, if your organization maintains approved troubleshooting articles in a knowledge base, you can mark its connection as authoritative. Users can then recognize content from that connection by its authoritative badge.
 
 > [!IMPORTANT]
-> Marking a connection as authoritative applies the designation to **all items in the connection**, not just selected articles or documents. You can't use this setting to mark individual items as authoritative or exclude specific items within the same connection. Before enabling it, review the entire connection's content and ownership to make sure that all included content is appropriate to identify as trusted by your organization.
+> Marking a connection as authoritative applies the designation to **all items in the connection**, not just selected articles or documents. You can't use this setting to mark individual items as authoritative or exclude specific items within the same connection. Before enabling it, review the entire connection's content and ownership to ensure that all included content is appropriate to identify as trusted by your organization.
 
 ## How changes take effect
 
@@ -52,7 +52,7 @@ Changing the setting saves the connection's authoritative status. A full crawl i
 The same process applies when you turn the setting off: a full crawl must complete before the authoritative designation is removed from the items and the user-facing badge is updated.
 
 > [!IMPORTANT]
-> Saving the setting alone doesn't complete the update for users. Make sure a full crawl completes after you turn **Mark as authoritative** on or off.
+> Saving the setting alone doesn't complete the update for users. Ensure a full crawl completes after you turn **Mark as authoritative** on or off.
 
 ## Mark a connection as authoritative
 
@@ -108,7 +108,7 @@ You might see the following message:
 
 The setting is saved, but the change hasn't been applied to the items. In the connection details pane, use **Start crawl** to start a full crawl, and wait for it to complete.
 
-### The user-facing badge hasn't changed
+### The user-facing badge didn't change
 
 Check that the full crawl completed after the latest setting change. An incremental crawl doesn't replace the full crawl required to apply or remove the authoritative designation. If the full crawl failed, review the connection's **Error** tab and resolve the reported issues before running it again.
 

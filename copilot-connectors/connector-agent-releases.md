@@ -19,6 +19,16 @@ For help with installation, see [Install the agent](connector-agent.md#install-t
 
 To download the latest version of the Microsoft Graph connector agent, see the [Microsoft Graph connector agent download page](https://aka.ms/gca).
 
+## Version 4.0.8.0 (*December 17, 2026*)
+
+* Improved crawl reliability with automatic retries for temporary ingestion errors and faster detection of stalled OAuth token refreshes.
+* Improved Confluence On-Premises connector reliability for authentication, permission processing, and identity crawls.
+* Fixed an issue where the Errors tab could time out for connections that sync identities.
+* Improved accuracy of crawl error reporting for the Jira Data Center and Veeva Vault connectors, and for items that exceed the size limit.
+* Improved dynamic site crawling and robots.txt handling during test connection for the Enterprise websites connector.
+* Improved reliability of agent installation, registration, and uninstallation, and fixed server CPU usage reporting.
+* Security improvements, bug fixes, and reliability improvements.
+
 ## Version 4.0.7.0 (*November 17, 2026*)
 
 * Added incremental identity crawling for the Confluence On-Premises connector, enabling more efficient processing of user and group changes between full crawls.

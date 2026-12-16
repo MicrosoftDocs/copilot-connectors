@@ -124,8 +124,6 @@ A user sees a federated connector in Copilot only when all of the following are 
 
 Write, update, and delete tools are part of the connector and aren't enabled separately.
 
-Write, update, and delete tools are part of the connector and aren't enabled separately.
-
 The following image shows the connector pane for the HubSpot federated connector.
 
 :::image type="content" source="media/federated-connectors/hubspot-connector.png" alt-text="Screenshot of the HubSpot connector in the admin center with Staged rollout and Enable/disable data source highlighted." lightbox="media/federated-connectors/hubspot-connector.png":::
