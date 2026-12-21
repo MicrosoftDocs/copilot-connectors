@@ -58,13 +58,7 @@ This task applies to the Azure SQL connector only. To add the registered app to 
 
 ## Configure firewall settings
 
-This task applies to the Azure SQL connector only. For added security, you can configure IP firewall rules for your Azure SQL Server or database. To learn more about setting up IP firewall rules, see the documentation on [IP firewall rules](/azure/azure-sql/database/firewall-configure). Add the following client IP ranges in the firewall settings.
-
-| Region | Microsoft 365 Enterprise | Microsoft 365 Government |
-|---|---|---|
-| NAM | 52.250.92.252/30, 52.224.250.216/30 | 52.245.230.216/30, 20.141.117.64/30 |
-| EUR | 20.54.41.208/30, 51.105.159.88/30 | NA |
-| APC | 52.139.188.212/30, 20.43.146.44/30 | NA |
+This task applies to the Azure SQL connector only. For added security, you can configure IP firewall rules for your Azure SQL Server or database. To learn more about setting up IP firewall rules, see the documentation on [IP firewall rules](/azure/azure-sql/database/firewall-configure). Add the following client IP ranges in the firewall settings that you can view [here](deployment-overview.md#ip-firewall-rules).
 
 ## Next step
 
