@@ -109,7 +109,7 @@ Sometimes content access might be restricted because the service account doesn't
 
 If an existing Advanced flow deployment uses the `GetAllUserCriteria` resource at `/user_criteria`, migrate it to `GetAllUserCriteriaV2`. The deprecated resource evaluates each user against all active user criteria and doesn't support evaluating multiple users in one request.
 
-Follow [Set up REST API](servicenow-catalog-admin-setup.md#set-up-rest-api) to create the `GetAllUserCriteriaV2` resource with the `POST` method and `/user_criteria_v2` relative path. Keep the same **Microsoft Copilot** scripted REST API and API namespace, and then verify the resource path before the next full crawl.
+Follow [Set up REST API](servicenow-catalog-admin-setup.md#set-up-rest-api) to create the `GetAllUserCriteriaV2` resource with the `POST` method and `/user_criteria_v2` relative path. Keep the same **Microsoft Copilot** scripted REST API and API namespace, and then verify the resource path before the next full identity crawl.
 
 ## Unable to sign in due to SSO enabled ServiceNow instance
 

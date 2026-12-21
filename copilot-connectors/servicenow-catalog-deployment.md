@@ -18,7 +18,7 @@ The ServiceNow Catalog Microsoft 365 Copilot connector enables your organization
 
 For general information about Copilot connector deployment, see [Set up Copilot connectors in the Microsoft 365 admin center](/microsoft-365/copilot/connectors/deployment-overview).
 
-For advanced ServiceNow configuration information, see [Set up the ServiceNow Catalog service for connector ingestion](servicenow-catalog-admin-setup.md).
+To prepare the ServiceNow instance for your authentication method, start with the [ServiceNow Catalog setup checklist](servicenow-catalog-admin-setup.md#setup-checklist).
 
 ## Prerequisites
 
@@ -27,7 +27,7 @@ Before you deploy the ServiceNow Catalog connector, make sure that your ServiceN
 | Role | Task |
 | ---- | ---- |
 | ServiceNow admin | [Configure the environment](servicenow-catalog-admin-setup.md#configure-the-servicenow-environment) |
-| ServiceNow admin/Network admin | [Set up prerequisites](servicenow-catalog-admin-setup.md#set-up-connector-prerequisites) |
+| ServiceNow admin/Network admin | [Grant table access and complete the deployment prerequisites](servicenow-catalog-admin-setup.md#step-2-grant-table-access) |
 | Microsoft 365 admin | [Deploy the connector in the Microsoft 365 admin center](#deploy-the-connector) |
 | Microsoft 365 admin | [Customize connector settings](#customize-settings-optional) (optional) |
 
@@ -41,6 +41,8 @@ Before you deploy the connector, make sure that you meet the following prerequis
 - You populated the description and short description fields for catalog items.
 
 ## Deploy the connector
+
+Use the authentication method and ServiceNow account you prepared in the setup checklist.
 
 To add the ServiceNow Catalog connector for your organization:
 
@@ -58,7 +60,7 @@ For more information, see [Enhance Copilot discovery of connector content](/micr
 
 The ServiceNow Catalog connector supports two flows for user criteria permissions: **Simple** and **Advanced**.
 
-The default is **Simple**. In this flow, advanced script-based user criteria aren't considered while evaluating catalog item permissions.
+The Microsoft 365 admin center selects **Advanced** by default. If you select **Simple**, the connector doesn't evaluate advanced script-based user criteria for catalog item permissions.
 
 If your ServiceNow instance uses **Advanced Scripts** in your catalog category or catalog item user criteria, use the **Advanced** flow. This flow ensures accurate permissions handling when content is ingested into Microsoft Graph.  To use the **Advanced** option, you must [Set up the REST API](servicenow-catalog-admin-setup.md#set-up-rest-api).
 
@@ -86,7 +88,9 @@ Federated Auth uses a Microsoft application with OpenID Connect (OIDC) so that t
 - A ServiceNow admin account with privileges to create OIDC providers and users.
 - Your Microsoft Entra tenant ID (Directory ID), available from the Azure portal under **Microsoft Entra ID** > **Overview**.
 
-#### Step 1: Get the service principal object ID
+<a id="step-1-get-the-service-principal-object-id"></a>
+
+#### Get the service principal object ID
 
 You need the Service Principal Object ID of the first-party connector application in your tenant. This is the Object ID of the service principal (enterprise application), not a new app registration.
 
@@ -119,7 +123,9 @@ You need the Service Principal Object ID of the first-party connector applicatio
 > [!TIP]
 > If you get a permissions error in Graph Explorer, select **Modify Permissions** and grant consent for the required permissions.
 
-#### Step 2: Create the OIDC provider in ServiceNow
+<a id="step-2-create-the-oidc-provider-in-servicenow"></a>
+
+#### Create the OIDC provider in ServiceNow
 
 1. In ServiceNow, go to **All** > **System OAuth** > **Application Registry**.
 2. Select **New**.
@@ -160,7 +166,9 @@ For **User Claim**, enter `sub` when the Microsoft Entra ID token's subject shou
 
 Set **Scope Restriction** (labeled **Auth Scope** in some releases) to **Useraccount scoped** (`useraccount`).
 
-#### Step 3: Create the ServiceNow integration user
+<a id="step-3-create-the-servicenow-integration-user"></a>
+
+#### Create the ServiceNow integration user
 
 1. In ServiceNow, go to **All** > **User Administration** > **Users**.
 2. Select **New**.
@@ -168,7 +176,7 @@ Set **Scope Restriction** (labeled **Auth Scope** in some releases) to **Useracc
 
     | Field | Value |
     | --- | --- |
-    | User ID | Service principal object ID from Step 1 |
+    | User ID | Object ID of the Microsoft connector's service principal in your tenant |
     | Identity Type | Machine |
     | Active | Checked |
 
@@ -183,12 +191,13 @@ Open the user record and, in the **Roles** related list, add these roles: `catal
 
 #### Verification
 
-After completing all three steps:
+Before you grant table access, verify the OIDC configuration and the integration user:
 
 1. **OIDC provider** — Go to **System OAuth** > **Application Registry** and confirm the Microsoft Entra ID entry is **Active** with the correct Client ID and metadata URL.
 2. **OAuth scope and user claim** — On the OAuth OIDC entity, confirm that **Scope Restriction** (labeled **Auth Scope** in some releases) is set to **Useraccount scoped** (`useraccount`). On the OIDC Provider Configuration, confirm that **User Claim** is `sub` or `oid` and that it matches the value stored as the integration user's **User ID**.
 3. **Integration user** — Go to **User Administration** > **Users**, find the user by the service principal object ID, and confirm that the correct roles are assigned.
-4. **Connector setup** — When you configure the connector in the Microsoft 365 admin center, select **Federated Auth** as the authentication method and provide your ServiceNow instance URL. The connector authenticates using the OIDC token issued by Microsoft Entra ID.
+
+Next, [grant table access to this integration user](servicenow-catalog-admin-setup.md#step-2-grant-table-access). When you create the connection in the Microsoft 365 admin center, select **Federated Auth** as the authentication method and provide your ServiceNow instance URL. The connector authenticates by using the OIDC token issued by Microsoft Entra ID.
 
 #### OAuth 2.0
 
@@ -210,8 +219,7 @@ To use ServiceNow OAuth for authentication:
   | Access token lifespan  | The number of seconds that an access token is valid.  | 43,200 seconds (12 hours) |
   | Auth Scope | The level of access an application has to a resource. | useraccount |
 
-- Enter the client ID and client secret in the connector setup.
-- Use a ServiceNow account credential with at least the `catalog` role to authenticate crawl permissions.
+Choose the ServiceNow account with at least the `catalog` role that authorizes crawling. [Grant table access](servicenow-catalog-admin-setup.md#step-2-grant-table-access) to this account. When you create the connection, enter the endpoint's client ID and client secret and authorize crawling by using the same account.
 
 #### Microsoft Entra ID OpenID Connect
 
@@ -234,7 +242,7 @@ To use Microsoft Entra ID OpenID Connect:
    Get-AzADServicePrincipal -ApplicationId "<Application-ID>"
    ```
 
-    Replace "Application-ID" with the Application (client) ID of the application you registered in step 2. Note the value of the ID object from the PowerShell output; this value is the Service Principal Object ID.
+    Replace "Application-ID" with the Application (client) ID of the app you just registered. Note the value of the ID object from the PowerShell output; this value is the Service Principal Object ID.
 
     Alternatively, you can retrieve the information from the Microsoft Entra admin center:
     a. On the app registration, go to **Overview**.
@@ -277,14 +285,14 @@ For **User Claim**, enter `sub` when the Microsoft Entra ID token's subject shou
     |User ID | Service Principal ID |
     |Web service access only | Checked |
 
-1. Assign the **Catalog** role to the ServiceNow account. For details, see [Assign a role to a user](https://docs.servicenow.com/bundle/xanadu-platform-administration/page/administer/users-and-groups/task/t_AssignRoleToUser.html). Use the **Application ID** as the Client ID and **Client secret** in the admin center configuration wizard to authenticate with Microsoft Entra ID OpenID Connect. 
+1. Assign the **Catalog** role to the ServiceNow account. For details, see [Assign a role to a user](https://docs.servicenow.com/bundle/xanadu-platform-administration/page/administer/users-and-groups/task/t_AssignRoleToUser.html). Next, [grant table access to this user](servicenow-catalog-admin-setup.md#step-2-grant-table-access). When you create the connection in the Microsoft 365 admin center, enter the Entra app's **Application (client) ID** and **client secret**.
 
 > [!NOTE]
 > Don't enable `Assignment required`. For more information, see [Properties of an enterprise application](/entra/identity/enterprise-apps/application-properties#assignment-required).
 
 ### Add API namespace
 
-If you're using the **Advanced** flow, enter the API namespace for the **Microsoft Copilot** scripted REST API that contains the `GetAllUserCriteriaV2` resource (`POST /user_criteria_v2`). For details, see [Set up REST API](servicenow-catalog-admin-setup.md#set-up-rest-api).
+If you're using the **Advanced** flow, enter the API namespace you recorded during REST API setup (for example, `abcdef` from `/api/abcdef/microsoft_copilot/user_criteria_v2`). Use the namespace of the **Microsoft Copilot** scripted REST API that contains the `GetAllUserCriteriaV2` resource (`POST /user_criteria_v2`). For details, see [Set up REST API](servicenow-catalog-admin-setup.md#set-up-rest-api).
 
 ### Roll out
 
@@ -317,6 +325,7 @@ The following sections list default values that are set. To customize these valu
 #### Sync
 
 - **Incremental crawl**: Every 15 minutes.
+- **Incremental identity sync crawl**: Every 30 minutes for Advanced flow connections that set up the `user_changes` resource. You can't configure this frequency in the admin center. To change it, contact [MicrosoftGraphConnectorsFeedback@service.microsoft.com](mailto:MicrosoftGraphConnectorsFeedback@service.microsoft.com).
 - **Full crawl**: Every day.
 
 ## Customize settings (optional)
@@ -422,15 +431,15 @@ For more information, see [Customize values for certain schema properties](deplo
 
 ### Customize sync intervals
 
-You can define the frequency of incremental and full crawls:
+Configure the sync schedule to keep indexed content up to date:
 
 - **Full crawl** – Reindexes all content, removes deleted content, and updates all permissions. The default frequency is daily.
 - **Incremental crawl** – Syncs only changed content, not permissions updates. The default frequency is every 15 minutes.
+- **Incremental identity sync crawl** – Checks for identity changes, such as new or removed users, role assignments, group memberships, and user criteria attributes, and updates permissions between full crawls. It's available for Advanced flow connections that [set up the `user_changes` resource](servicenow-catalog-admin-setup.md#set-up-rest-api-for-incremental-identity-sync). The default frequency is every 30 minutes. Unlike the full crawl and incremental crawl, you can't change this frequency in the admin center. To change it, contact [MicrosoftGraphConnectorsFeedback@service.microsoft.com](mailto:MicrosoftGraphConnectorsFeedback@service.microsoft.com).
 
-> [!NOTE]
-> - Identities (users and groups) and access permissions are only updated during full crawls.
-
-> - Incremental crawls don't update access permissions or group memberships.
+> [!IMPORTANT]
+>
+> - The standard incremental crawl doesn't update identities, access permissions, or group memberships. For Advanced flow connections with incremental identity sync set up, the incremental identity sync crawl updates identity changes between full crawls. Otherwise, identities and access permissions are updated only during full crawls.
 > - During a full crawl, including the first full crawl, content sync and identity sync (reading users, user criteria, and mapping of users to user criteria such as group memberships) run in parallel. The full crawl is complete when both content and identity sync are completed.
 > - Subsequent full crawls are faster than the first full crawl. The first crawl includes first-time discovery and ingestion of users, user criteria, and their mapping and content items. Subsequent full crawls only ingest the newly discovered items, users, and user criteria.
 

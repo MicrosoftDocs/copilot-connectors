@@ -23,12 +23,12 @@ This article explains how to grant table access to a service account in ServiceN
 
 ## Create a user
 
-To create a user:
+Use the account identified in [step 1 of the setup checklist](servicenow-catalog-admin-setup.md#step-1-prepare-authentication). If it already exists, skip to [Create a role](#create-a-role). If you need a new service account for Basic authentication or OAuth 2.0, create it as follows:
 
 1. Go to **User Administration > Users**.
 1. Select **New** to create a new user.
 1. Fill in the user details:
-   - For the **User ID**: `microsoft.copilot`. The **User ID** is required for successful crawls.
+   - For **User ID**, enter the ID you chose for the service account (for example, `microsoft.copilot`).
    - For the **First Name** and **Last Name**: `Microsoft` and `Copilot`.
    - Set **Identity Type** to `Machine`. For earlier versions of ServiceNow, check **Web service access only**.
 1. Select **Submit** to save the user.
@@ -47,12 +47,12 @@ To create a role:
 To assign the role to a user:
 
 1. Go to **User Administration > Users**.
-1. Open the user record for the intended user (for example, `Microsoft Copilot`).
+1. Open the record for the same ServiceNow user you identified during authentication setup.
 1. In the **Roles** related list, select **Edit**.
 1. Add the newly created role (`Copilot Connector Account`).
 
     > [!NOTE]
-    > You might also assign the following roles to the service account so knowledge articles are indexed without any blocking ACL issues: `catalog_admin`, `user_criteria_admin`, `user_admin`. Assigning these roles is optional.
+    > To avoid blocking ACL issues when indexing catalog items, assign the following roles to the service account: `catalog_admin`, `user_criteria_admin`, `user_admin`. Assigning these roles is optional.
 
 1. Select **Save** to finalize the assignment.
 1. Select **Update** to update the user record.

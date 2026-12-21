@@ -91,4 +91,4 @@ Admins can map ServiceNow identities to Microsoft Entra IDs by using default or 
 ## Next step
 
 > [!div class="nextstepaction"]
-> [Deploy the ServiceNow Catalog connector](servicenow-catalog-deployment.md)
+> [Prepare ServiceNow for the Catalog connection](servicenow-catalog-admin-setup.md#setup-checklist)

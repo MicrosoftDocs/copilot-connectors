@@ -20,11 +20,22 @@ For information about how to deploy the connector, see [Deploy the ServiceNow Kn
 
 ## Setup checklist
 
-The following checklists list the steps involved in configuring the environment and setting up the connector prerequisites.
+Start with the [environment checklist](#configure-the-environment), including the check for advanced script-based user criteria. Choose your authentication method in step 1, then follow the steps for your user criteria flow.
+
+### Step 1: Prepare authentication
+
+| Authentication method | How to prepare | ServiceNow User ID for table access | Simple flow | Advanced flow |
+| --- | --- | --- | --- | --- |
+| Federated Auth (recommended) | [Get the tenant ID and service principal object ID](servicenow-knowledge-deployment.md#federated-auth-federated-identity-credentials). With those IDs, configure the OIDC provider and integration user by script (`federated_auth_setup.js`) or manually. | The object ID of the Microsoft connector's service principal in your tenant. | 1 → [2](#step-2-grant-table-access) → [5](#step-5-create-the-connection) | 1 → [2](#step-2-grant-table-access) → [3](#step-3-create-the-user-criteria-api) → [4](#step-4-add-incremental-identity-sync) (optional) → [5](#step-5-create-the-connection) |
+| Microsoft Entra ID OpenID Connect | [Register your own app, configure the ServiceNow OIDC provider, and create the integration user](servicenow-knowledge-deployment.md#microsoft-entra-id-openid-connect) manually. | The object ID of **your app's service principal**, not its application (client) ID. | 1 → [2](#step-2-grant-table-access) → [5](#step-5-create-the-connection) | 1 → [2](#step-2-grant-table-access) → [3](#step-3-create-the-user-criteria-api) → [4](#step-4-add-incremental-identity-sync) (optional) → [5](#step-5-create-the-connection) |
+| OAuth 2.0 | [Create the OAuth endpoint](servicenow-knowledge-deployment.md#oauth-20) manually. Keep its client ID and secret for deployment. Choose the ServiceNow account that will authorize crawling. | The User ID of the ServiceNow account that will authorize crawling, not the OAuth client ID. | 1 → [2](#step-2-grant-table-access) → [5](#step-5-create-the-connection) | 1 → [2](#step-2-grant-table-access) → [3](#step-3-create-the-user-criteria-api) → [4](#step-4-add-incremental-identity-sync) (optional) → [5](#step-5-create-the-connection) |
+| Basic authentication | Identify the ServiceNow account whose username and password you'll enter during deployment. | The User ID of that account (for example, `microsoft.copilot`). | 1 → [2](#step-2-grant-table-access) → [5](#step-5-create-the-connection) | 1 → [2](#step-2-grant-table-access) → [3](#step-3-create-the-user-criteria-api) → [4](#step-4-add-incremental-identity-sync) (optional) → [5](#step-5-create-the-connection) |
+
+If authentication is already configured, reuse that identity for table access. For Basic or OAuth, if you need a new service account, choose its User ID now and create it in step 2.
 
 ### Configure the environment
 
-| Task | Role |
+| Checklist item | Role |
 |------|------|
 | [Identify the instance URL](#identify-the-servicenow-instance-url) | ServiceNow admin |
 | [Identify the portal configuration](#identify-the-servicenow-portal-configuration) | ServiceNow admin |
@@ -33,20 +44,61 @@ The following checklists list the steps involved in configuring the environment 
 
 ### Set up prerequisites
 
-| Task | Role |
+The ServiceNow admin completes steps 2 through 4 as applicable. When a step offers two options, use one option, not both. The Microsoft 365 admin completes [step 5: Create the connection](#step-5-create-the-connection).
+
+Before you choose a script or the manual procedure for step 2, identify the [tables required for your configuration](#create-service-account-and-set-up-permissions-to-index-items). If you have knowledge bases in the **Human Resources: Core** (`sn_hr_core`) application scope, also check which [HR Service Delivery role](#additional-roles-for-hr-service-delivery-hrsd-content) to assign to the connector user.
+
+#### Step 2: Grant table access
+
+Use the ServiceNow user ID from step 1. Choose one option:
+
+- **Option A: Script.** Run [row_level_acl_setup.js](servicenow-knowledge-setup-scripts.md#create-service-account-and-grant-row-level-access) with that `USER_ID`.
+- **Option B: Manual.** [Grant table access](granting-table-access-servicenow-knowledge.md) to the same user.
+
+[Query the target table as the connector user](servicenow-knowledge-setup-scripts.md#verify-row-level-access). This check only verifies that table. For Basic or OAuth, confirm that the account has the `knowledge` role and use the [Copilot Connector Checker Tool](#verify-service-account-permissions) to check permissions across the required tables. Keep the crawl role name for any later scripts.
+
+If rows are returned but expected field values are missing, confirm which tables restrict field access for the connector user. For those tables only, use [field_level_acl_setup.js](servicenow-knowledge-setup-scripts.md#grant-field-level-access-if-needed) with a dry run first, or [grant field access manually](granting-table-access-servicenow-knowledge.md#grant-field-level-access). Verify that users without the crawl role retain the access they need.
+
+For **Simple**, continue to the [checks before step 5](#before-you-create-the-connection). For **Advanced**, continue to step 3.
+
+#### Step 3: Create the user criteria API
+
+For the **Advanced** flow only, choose one option:
+
+- **Option A: Script.** Run [scripted_rest_api_setup.js](servicenow-knowledge-setup-scripts.md#set-up-rest-api-for-advanced-flow).
+- **Option B: Manual.** [Create the API in ServiceNow](#set-up-rest-api).
+
+Open **Scripted REST APIs** > **Microsoft Copilot** and confirm that `GetAllUserCriteriaV2` uses `POST /user_criteria_v2`. Record the API namespace for the Microsoft 365 admin to enter in step 5. If you don't need incremental identity sync, skip step 4 and [complete the predeployment checks](#before-you-create-the-connection).
+
+#### Step 4: Add incremental identity sync
+
+This step is optional and applies only to the **Advanced** flow. On the API from step 3, choose one option:
+
+- **Option A: Script.** Run [incremental_identity_sync_setup.js](servicenow-knowledge-setup-scripts.md#set-up-incremental-identity-sync).
+- **Option B: Manual.** [Configure the resource and auditing](#set-up-rest-api-for-incremental-identity-sync).
+
+Verify that the API has a `GET /user_changes` resource and that test changes and deletions appear in the audit tables.
+
+### Before you create the connection
+
+Complete the following prerequisites that apply to your instance:
+
+| Checklist item | Role |
 |------|------|
-| [Create service account and set up permissions](#create-service-account-and-set-up-permissions-to-index-items) | ServiceNow admin |
-| [Verify service account permissions](#verify-service-account-permissions) | ServiceNow admin |
 | [Identify item count for ingestion](#identify-item-count-for-ingestion) | ServiceNow admin |
-| [Set up REST API](#set-up-rest-api) | ServiceNow admin |
-| [Set up REST API for incremental identity sync](#set-up-rest-api-for-incremental-identity-sync) | ServiceNow admin |
 | [Set up hierarchical permissions](#set-up-hierarchical-permissions) | ServiceNow admin |
 | [Add Microsoft 365 IP address to allowlist](#add-microsoft-365-ip-address-to-the-allowlist) | ServiceNow admin/Network admin |
 | [Resolve issues with SSO configuration](#resolve-connector-setup-issues-with-servicenow-sso-configuration) | ServiceNow admin |
 
+### Step 5: Create the connection
+
+Confirm that the [predeployment checks that apply to your instance](#before-you-create-the-connection) are complete. Then [deploy the connector in the Microsoft 365 admin center](servicenow-knowledge-deployment.md#deploy-the-connector) by using the instance URL, the authentication method from step 1, and the selected user criteria flow. For Federated Auth, select **Federated Auth** and provide your ServiceNow instance URL. For Advanced, enter the API namespace from step 3.
+
+Before you select **Create**, use **Preview data** to check the returned knowledge articles and their fields. The preview doesn't verify access to every required table.
+
 ## Configure the ServiceNow environment
 
-The following sections describe the admin tasks to configure the ServiceNow environment to enable and optimize the connection.
+The following sections describe how to configure the ServiceNow environment to enable and optimize the connection.
 
 ### Identify the ServiceNow instance URL
 
@@ -177,7 +229,7 @@ These roles are independent — `sn_hr_core.admin` doesn't contain `sn_hr_core.c
 
 ### Verify service account permissions
 
-Use the **Copilot Connector Checker Tool** to confirm that all required permissions for ServiceNow Knowledge are configured correctly:
+For Basic or OAuth authentication, use the **Copilot Connector Checker Tool** to confirm that all required permissions for ServiceNow Knowledge are configured correctly:
 
 
 1. Open the [Copilot Connector Checker Tool](https://testconnectivity.microsoft.com/tests/CopilotServiceNowGraphConnectors/input).
@@ -223,7 +275,7 @@ To enable the connector to fetch advanced user criteria, create the `GetAllUserC
 > The older `GetAllUserCriteria` resource and its script are deprecated. Use the `GetAllUserCriteriaV2` resource and the new script in this section. The new version evaluates only the user criteria sent by the connector instead of all active user criteria, and it supports multiple users in one request. These changes reduce unnecessary processing and improve identity sync efficiency.
 
 > [!TIP]
-> You can automate this setup by using a background script. For more information, see [Set up REST API for advanced flow](servicenow-knowledge-setup-scripts.md#step-4-set-up-rest-api-for-advanced-flow).
+> You can automate this setup by using a background script. For more information, see [Set up REST API for advanced flow](servicenow-knowledge-setup-scripts.md#set-up-rest-api-for-advanced-flow).
 
 - Elevate your role in ServiceNow to `security_admin`.
 
@@ -816,6 +868,8 @@ To resolve these issues:
 
 
 ## Next step
+
+Provide the Microsoft 365 admin with the instance URL, the authentication details for your selected method, and the user criteria flow. For **Advanced**, also provide the namespace from the **Microsoft Copilot** scripted REST API.
 
 > [!div class="nextstepaction"]
 > [Deploy the ServiceNow Knowledge connector](servicenow-knowledge-deployment.md)

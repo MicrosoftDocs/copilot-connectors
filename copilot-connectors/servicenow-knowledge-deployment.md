@@ -16,15 +16,15 @@ description: "Find information about how to deploy the ServiceNow Knowledge Copi
 
 The ServiceNow Knowledge Copilot connector enables organizations to surface ServiceNow knowledge base (KB) articles within Microsoft 365 Copilot experiences. This article describes the steps to deploy and customize the ServiceNow Knowledge connector.
 
-For advanced ServiceNow configuration information, see [Set up the ServiceNow Knowledge service for connector ingestion](servicenow-knowledge-admin-setup.md).
+For the preparation steps for each authentication method and user criteria flow, see [the ServiceNow setup checklist](servicenow-knowledge-admin-setup.md#setup-checklist).
 
 ## Prerequisites
 
 The following table summarizes the steps to configure the ServiceNow environment and deploy the ServiceNow Knowledge connector.
 
-| Role | Task |
+| Role | Responsibility |
 | ---- | ---- |
-| ServiceNow admin | [Configure the environment](servicenow-knowledge-admin-setup.md#configure-the-environment) |
+| ServiceNow admin | [Configure the environment](servicenow-knowledge-admin-setup.md#setup-checklist) |
 | ServiceNow admin | [Set up prerequisites](servicenow-knowledge-admin-setup.md#set-up-connector-prerequisites) |
 | Microsoft 365 admin | [Deploy the connector in the Microsoft 365 admin center](#deploy-the-connector) |
 | Microsoft 365 admin | [Customize connector settings](#customize-settings) (optional) |
@@ -35,7 +35,7 @@ Before you deploy the connector, make sure that the following prerequisites are 
 - You have access to a configured ServiceNow instance.
 - REST API access is enabled for the required ServiceNow tables.
 - Access control lists (ACLs) are configured to allow read access for the connector.
-- You identified the ServiceNow instance URL.
+- You identified the ServiceNow instance URL and the user criteria flow. For Advanced, also have the namespace of the **Microsoft Copilot** scripted REST API ready.
 
 ## Deploy the connector
 
@@ -55,9 +55,9 @@ For more information, see [Enhance Copilot discovery of connector content](enhan
 
 ### Choose flow based on user criteria
 
-The ServiceNow Knowledge connector supports two flows for user criteria permissions: **Simple** (default) and **Advanced**. Both flows evaluate knowledge base (parent)-level and article (child)-level user criteria.
+The ServiceNow Knowledge connector supports two flows for user criteria permissions: **Simple** and **Advanced**. Both flows evaluate knowledge base (parent)-level and article (child)-level user criteria.
 
-The default is **Simple**. In this flow, advanced script-based user criteria aren't evaluated.
+The Microsoft 365 admin center selects **Advanced** by default. If you select **Simple**, the connector doesn't evaluate advanced script-based user criteria.
 
 > [!IMPORTANT]
 > - If an advanced script-based user criterion exists on the **Cannot Read** (deny) path of a knowledge base or article, the **Simple** flow can't evaluate the script to determine which users it denies. To avoid oversharing restricted content, the connector conservatively treats the criterion as *deny all*, so the affected knowledge base or article content is blocked for **all** users in Copilot and search results.
@@ -85,15 +85,14 @@ Choose the authentication method that aligns with your organization's security p
 
 #### Federated Auth (Federated Identity Credentials)
 
-> [!TIP]
-> You can automate the in-ServiceNow steps for Federated Auth by using a background script instead of the manual steps in this section. For more information, see [Set up Federated Auth](servicenow-knowledge-setup-scripts.md).
-
 Federated Auth uses a Microsoft application with OpenID Connect (OIDC) so that the connector authenticates to your ServiceNow instance without storing or rotating a client secret. Before you begin, make sure you have:
 
 - A ServiceNow admin account with privileges to create OIDC providers and users.
 - Your Microsoft Entra tenant ID (Directory ID), available from the Azure portal under **Microsoft Entra ID** > **Overview**.
 
-#### Step 1: Get the service principal object ID
+<a id="step-1-get-the-service-principal-object-id"></a>
+
+#### Get the service principal object ID
 
 You need the Service Principal Object ID of the first-party connector application in your tenant. This is the Object ID of the service principal (enterprise application), not a new app registration.
 
@@ -115,18 +114,25 @@ You need the Service Principal Object ID of the first-party connector applicatio
 
 **Option B: Microsoft Graph API**
 
-1. Call the service principals endpoint:
+1. In Graph Explorer or another Microsoft Graph client, run this request in your tenant.
 
     ```http
     GET https://graph.microsoft.com/v1.0/servicePrincipals?$filter=appId eq '933838e2-bec1-440f-a634-9363c82e5b6d'
     ```
 
-2. In the JSON response, copy the **id** field. This is the service principal object ID.
+2. In the JSON response, copy the **id** of the returned service principal, not its **appId**. This value is the service principal object ID.
 
 > [!TIP]
 > If you get a permissions error in Graph Explorer, select **Modify Permissions** and grant consent for the required permissions.
 
-#### Step 2: Create the OIDC provider in ServiceNow
+Once you have both IDs, use Option A if you can run background scripts in ServiceNow. If you prefer to configure ServiceNow manually or can't run background scripts, use Option B instead. Complete only one option:
+
+- **Option A: Script.** Run [federated_auth_setup.js](servicenow-knowledge-setup-scripts.md#set-up-federated-authentication) with those values as `SP_OBJECT_ID` and `TENANT_ID`. It creates both the OIDC provider and the integration user. Continue to [Verification](#verification).
+- **Option B: Manual.** Follow the instructions in the next sections to [create the OIDC provider](#create-the-oidc-provider-in-servicenow) and [create the integration user](#create-the-servicenow-integration-user), then use the same verification checks.
+
+<a id="step-2-create-the-oidc-provider-in-servicenow"></a>
+
+#### Create the OIDC provider in ServiceNow
 
 1. In ServiceNow, go to **All** > **System OAuth** > **Application Registry**.
 2. Select **New**.
@@ -167,7 +173,9 @@ For **User Claim**, enter `sub` when the Microsoft Entra ID token's subject shou
 
 Set **Scope Restriction** (labeled **Auth Scope** in some releases) to **Useraccount scoped** (`useraccount`).
 
-#### Step 3: Create the ServiceNow integration user
+<a id="step-3-create-the-servicenow-integration-user"></a>
+
+#### Create the ServiceNow integration user
 
 1. In ServiceNow, go to **All** > **User Administration** > **Users**.
 2. Select **New**.
@@ -175,7 +183,7 @@ Set **Scope Restriction** (labeled **Auth Scope** in some releases) to **Useracc
 
 | Field | Value |
 | --- | --- |
-| User ID | Service principal object ID from Step 1 |
+| User ID | [Service principal object ID](#get-the-service-principal-object-id) of the Microsoft connector in your tenant |
 | Identity Type | Machine |
 | Active | Checked |
 
@@ -190,16 +198,17 @@ Open the user record and, in the **Roles** related list, add these roles: `knowl
 
 #### Verification
 
-After completing all three steps:
+Whether you used the script or the manual procedure, verify the following:
 
 1. **OIDC provider** — Go to **System OAuth** > **Application Registry** and confirm the Microsoft Entra ID entry is **Active** with the correct Client ID and metadata URL.
 2. **OAuth scope and user claim** — On the OAuth OIDC entity, confirm that **Scope Restriction** (labeled **Auth Scope** in some releases) is set to **Useraccount scoped** (`useraccount`). On the OIDC Provider Configuration, confirm that **User Claim** is `sub` or `oid` and that it matches the value stored as the integration user's **User ID**.
 3. **Integration user** — Go to **User Administration** > **Users**, find the user by the service principal object ID, and confirm that the correct roles are assigned.
-4. **Connector setup** — When you configure the connector in the Microsoft 365 admin center, select **Federated Auth** as the authentication method and provide your ServiceNow instance URL. The connector authenticates using the OIDC token issued by Microsoft Entra ID.
+
+Next, [grant table access in step 2](servicenow-knowledge-admin-setup.md#step-2-grant-table-access). Use the same service principal object ID as `USER_ID`. The OIDC trust lets the connector authenticate with a token issued by Microsoft Entra ID, but doesn't grant read access to the knowledge tables.
 
 #### OAuth 2.0
 
-Provision an OAUTH endpoint in your ServiceNow instance for the ServiceNow Knowledge connector to access. For more information, for pervious versions of ServiceNow, see [Create an endpoint for clients to access the instance](https://www.servicenow.com/docs/bundle/xanadu-platform-security/page/administer/security/task/t_CreateEndpointforExternalClients.html); for Zurich versions, see [Configure an OAuth authorization code grant](https://www.servicenow.com/docs/r/platform-security/authentication/configure-an-oauth-authorization-code-grant.html).
+Provision an OAuth endpoint in your ServiceNow instance for the ServiceNow Knowledge connector to access. For more information, see [Create an endpoint for clients to access the instance](https://www.servicenow.com/docs/bundle/xanadu-platform-security/page/administer/security/task/t_CreateEndpointforExternalClients.html) for earlier versions of ServiceNow, and [Configure an OAuth authorization code grant](https://www.servicenow.com/docs/r/platform-security/authentication/configure-an-oauth-authorization-code-grant.html) for Zurich versions.
 
 Use the information in the following table to complete the endpoint creation form.
 
@@ -216,7 +225,9 @@ Use the information in the following table to complete the endpoint creation for
 | Auth Scope | The level of access an application has to a resource. | useraccount |
 
 
-Enter the client ID and client secret to connect to your instance. After you connect, use a ServiceNow account credential to authenticate permission to crawl. The account should at least have the **knowledge** role. For information about the table records and index user criteria permissions to provide read access to, see [Set up permissions to index items](servicenow-knowledge-admin-setup.md#create-service-account-and-set-up-permissions-to-index-items).
+Save the OAuth endpoint's client ID and client secret securely. Next, [grant table access in step 2](servicenow-knowledge-admin-setup.md#step-2-grant-table-access) by using the **User ID** of the ServiceNow account that authorizes crawling, not the OAuth client ID. The account needs at least the **knowledge** role.
+
+When you create the connection in the Microsoft 365 admin center in step 5, enter the endpoint's client ID and client secret. When prompted to authorize crawling, sign in by using the same ServiceNow account.
 
 #### Microsoft Entra ID OpenID Connect
 
@@ -242,7 +253,7 @@ To use Microsoft Entra ID OpenID Connect:
         Get-AzADServicePrincipal -ApplicationId "Application-ID"
     ```
 
-    Replace "Application-ID" with the Application (client) ID of the application you registered in step 2. Note the value of the ID object from the PowerShell output; this value is the Service Principal Object ID.
+    Replace "Application-ID" with the Application (client) ID of the app you just registered. Note the value of the ID object from the PowerShell output; this value is the Service Principal Object ID.
 
     Alternatively, you can retrieve the information from the Microsoft Entra admin center:
 
@@ -286,21 +297,27 @@ For **User Claim**, enter `sub` when the Microsoft Entra ID token's subject shou
 
 | Field | Recommended value |
 | --- | --- |
-| User ID | Service Principal ID |
+| User ID | Service principal object ID of your registered app |
 | Web service access only | Checked |
 
-10. Assign the **Knowledge** role to the ServiceNow account. For details, see [Assign a role to a user](https://docs.servicenow.com/bundle/xanadu-platform-administration/page/administer/users-and-groups/task/t_AssignARoleToAUser.html). Use the **Application ID** as the Client ID and **Client secret** in the admin center configuration wizard to authenticate with Microsoft Entra ID OpenID Connect.
+10. Assign the **Knowledge** role to the ServiceNow account. For details, see [Assign a role to a user](https://docs.servicenow.com/bundle/xanadu-platform-administration/page/administer/users-and-groups/task/t_AssignARoleToAUser.html).
 
 > [!NOTE]
 > Don't turn on **Assignment required**. For more information, see [Properties of an enterprise application - Microsoft Entra ID](/entra/identity/enterprise-apps/application-properties#assignment-required).
 
+Next, [grant table access in step 2](servicenow-knowledge-admin-setup.md#step-2-grant-table-access) by using the **User ID** of the ServiceNow account you just created: the object ID of your registered app's service principal, not the application (client) ID.
+
+Keep the Entra app's **Application (client) ID** and client secret for step 5. When you create the connection in the Microsoft 365 admin center, enter those values, not the client secret generated by ServiceNow.
+
 ### Add API namespace
 
-If you're using the **Advanced** flow, enter the API namespace for the **Microsoft Copilot** scripted REST API that contains the `GetAllUserCriteriaV2` resource (`POST /user_criteria_v2`). For details, see [Set up REST API](servicenow-knowledge-admin-setup.md#set-up-rest-api).
+If you're using the **Advanced** flow, enter only the namespace segment from the resource path (for example, `abcdef` from `/api/abcdef/microsoft_copilot/user_criteria_v2`). Use the namespace of the **Microsoft Copilot** scripted REST API that contains the `GetAllUserCriteriaV2` resource (`POST /user_criteria_v2`). For details, see [Set up REST API](servicenow-knowledge-admin-setup.md#set-up-rest-api).
 
 ### Roll out
 
 To roll out to a limited audience, choose the toggle next to **Rollout to limited audience** and specify the users and groups to roll the connector out to. For more information, see [Staged rollout](staged-rollout.md).
+
+Before you choose **Create**, use **Preview data** to check that knowledge articles return the expected field values. If articles return but expected values are missing, ask your ServiceNow admin to [check field-level access](granting-table-access-servicenow-knowledge.md#grant-field-level-access) for the affected table. A successful article preview doesn't verify access to other required tables.
 
 Choose **Create** to deploy the connection. The ServiceNow Knowledge Copilot connector starts indexing content right away.
 
