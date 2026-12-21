@@ -16,6 +16,8 @@ description: "Learn about the capabilities, limitations, and use cases for the S
 
 The ServiceNow Knowledge Microsoft 365 Copilot connector enables organizations to index ServiceNow knowledge base (KB) articles into Microsoft 365 Copilot and search experiences. When you index ServiceNow knowledge base content, users can retrieve relevant information using natural language queries across Microsoft 365 apps. This connector enhances productivity by surfacing IT service management data directly in Copilot, streamlining workflows and improving decision-making.
 
+To create a connection, start with the [ServiceNow setup checklist](servicenow-knowledge-admin-setup.md#setup-checklist). Choose your authentication method in step 1 and follow the steps for your user criteria flow. In [step 5](servicenow-knowledge-admin-setup.md#step-5-create-the-connection), the Microsoft 365 admin creates the connection.
+
 ## Why use the ServiceNow Knowledge connector to index your data?
 
 The ServiceNow Knowledge connector is ideal for organizations that rely on ServiceNow for IT operations, HR services, and customer support. Organizations can use the connector to:
@@ -93,4 +95,4 @@ Access to indexed ServiceNow data is governed by access control lists (ACLs) and
 ## Next step
 
 > [!div class="nextstepaction"]
-> [Deploy the ServiceNow Knowledge connector](servicenow-knowledge-deployment.md)
+> [Prepare ServiceNow for the connection](servicenow-knowledge-admin-setup.md#setup-checklist)

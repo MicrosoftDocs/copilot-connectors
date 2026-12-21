@@ -20,7 +20,7 @@ For information about how to deploy the connector, see [Deploy the ServiceNow Ti
 
 ## Setup checklist
 
-The following checklists list the steps involved in configuring the environment and setting up the connector prerequisites.
+Start with the [environment checklist](#configure-the-environment). Then prepare one authentication method, grant its ServiceNow user read access, and complete the prerequisites before the Microsoft 365 admin creates the connection.
 
 ### Configure the environment
 
@@ -30,14 +30,37 @@ The following checklists list the steps involved in configuring the environment 
 | [Identify the portal configuration](#identify-the-servicenow-portal-configuration) | ServiceNow admin |
 | [Define attribute mapping](#define-servicenow-attribute-mapping) | ServiceNow admin |
 
-### Set up prerequisites
+Review the [default table and schema selections](#review-default-table-and-schema-configurations) before granting access. The default table is `incident`; you can add other child tables of `task` as needed.
+
+### Step 1: Prepare authentication
+
+| Authentication method | What to prepare | ServiceNow user to grant access to in step 2 |
+| --- | --- | --- |
+| Federated Auth (recommended) | [Get the tenant ID and service principal object ID, configure the OIDC provider, and create the integration user](servicenow-tickets-deployment.md#federated-auth-federated-identity-credentials). | The integration user whose **User ID** is the object ID of the Microsoft connector's service principal in your tenant. |
+| Microsoft Entra ID OpenID Connect | [Register your own app, configure the OIDC provider, and create the integration user](servicenow-tickets-deployment.md#microsoft-entra-id-openid-connect). Keep the Entra app's client ID and client secret for deployment. | The integration user whose **User ID** is the object ID of your app's service principal, not the application (client) ID. |
+| OAuth 2.0 | [Configure the ServiceNow OAuth endpoint](servicenow-tickets-deployment.md#oauth-20). Keep its client ID and client secret for deployment. | The ServiceNow account that will authorize crawling, not the OAuth application. |
+| Basic authentication | Identify the ServiceNow account you will use to read tickets, including the `task` and `sys_user` tables. | The ServiceNow account whose credentials you enter during deployment. |
+
+### Step 2: Grant table access
+
+As the ServiceNow admin, review the [roles and table permissions required for Tickets](#create-service-account-and-assign-read-permissions). [Grant table access manually](granting-table-access-servicenow-tickets.md) to the user you identified in step 1. In that user's record, confirm that the **Roles** list includes the role you used to grant table access. If your configuration requires read access to `sys_db_object`, configure both row-level and field-level ACLs for that table.
+
+<a id="set-up-prerequisites"></a>
+
+### Step 3: Complete deployment prerequisites
+
+Confirm which ticket tables and fields to index, and then review the following checks for your instance.
+
 | Task | Role |
 |------|------|
-| [Create service account and assign read permissions](#create-service-account-and-assign-read-permissions) | ServiceNow admin |
 | [Identify item count for ingestion](#identify-item-count-for-ingestion) | ServiceNow admin |
 | [Add Microsoft 365 IP address to allowlist](#add-microsoft-365-ip-address-to-the-allowlist) | Network admin |
 | [Resolve issues with SSO configuration](#resolve-connector-setup-issues-with-servicenow-sso-configuration) | ServiceNow admin |
 | [Review default table and schema configurations](#review-default-table-and-schema-configurations) | ServiceNow admin |
+
+### Step 4: Create the connection
+
+Give the Microsoft 365 admin the instance URL and the ticket tables and fields to index. The Microsoft 365 admin can then [deploy the Tickets connector](servicenow-tickets-deployment.md#deploy-the-connector) by using the authentication method you selected in step 1.
 
 ## Configure the ServiceNow environment
 

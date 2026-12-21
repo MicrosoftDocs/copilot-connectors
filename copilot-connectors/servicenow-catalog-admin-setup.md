@@ -18,9 +18,9 @@ This article provides information about the configuration steps that ServiceNow 
 
 ## Setup checklist
 
-The following checklists list the steps involved in configuring the environment and setting up the connector prerequisites.
+Start with the [environment checklist](#configure-the-environment). Then prepare one authentication method, grant its ServiceNow user read access, and complete the prerequisites before the Microsoft 365 admin creates the connection.
 
-#### Configure the environment
+### Configure the environment
 
 | Task | Role |
 |------|------|
@@ -29,18 +29,43 @@ The following checklists list the steps involved in configuring the environment 
 | [Define attribute mapping](#define-servicenow-attribute-mapping) | ServiceNow admin |
 | [Check for advanced scripts and hierarchical permissions](#check-for-advanced-scripts-and-hierarchical-permissions-in-servicenow) | ServiceNow admin |
 | [Verify that descriptions and short descriptions are populated](#verify-that-description-and-short-description-fields-for-all-catalog-items-are-populated) | ServiceNow admin |
-| [Identify custom widget-based forms](#identify-custom-widget-based-catalog-forms) |
+| [Identify custom widget-based forms](#identify-custom-widget-based-catalog-forms) | ServiceNow admin |
 
-### Set up connector prerequisites
+Check whether catalog category or item user criteria use advanced scripts before you grant table access. The flow affects which tables the connector needs to read.
+
+| User criteria flow | What to prepare |
+| --- | --- |
+| Simple | Use the Simple flow table requirements in step 2. You don't need the user criteria REST API. |
+| Advanced (default) | If user criteria use advanced scripts, select Advanced. In step 3, create the user criteria REST API and optionally add incremental identity sync. Record the API namespace for step 4. |
+
+### Step 1: Prepare authentication
+
+| Authentication method | What to prepare | ServiceNow user to grant access to in step 2 |
+| --- | --- | --- |
+| Federated Auth (recommended) | [Get the tenant ID and service principal object ID, configure the OIDC provider, and create the integration user](servicenow-catalog-deployment.md#federated-auth-federated-identity-credentials). | The integration user whose **User ID** is the object ID of the Microsoft connector's service principal in your tenant. |
+| Microsoft Entra ID OpenID Connect | [Register your own app, configure the OIDC provider, and create the integration user](servicenow-catalog-deployment.md#microsoft-entra-id-openid-connect). Keep the Entra app's client ID and client secret for deployment. | The integration user whose **User ID** is the object ID of your app's service principal, not the application (client) ID. |
+| OAuth 2.0 | [Configure the ServiceNow OAuth endpoint](servicenow-catalog-deployment.md#oauth-20). Keep its client ID and client secret for deployment. | The ServiceNow account that authorizes crawling, not the OAuth application. |
+| Basic authentication | Have the ServiceNow username and password ready for deployment. | The account with the `catalog` role that the connector uses to read catalog items. |
+
+### Step 2: Grant table access
+
+As the ServiceNow admin, review the [roles and table permissions required for Catalog](#create-service-account-and-set-up-permissions-to-index-items). [Grant table access manually](granting-table-access-servicenow-catalog.md) to the user you identified in step 1. In that user's record, confirm that the **Roles** list includes the role you used to grant table access. For both flows, review the [tables used to evaluate hierarchical permissions](#set-up-hierarchical-permissions).
+
+### Step 3: Complete deployment prerequisites
+
+For **Advanced** flow, [set up the REST API](#set-up-rest-api). [Verify the resource path](#verify-the-rest-api-setup) and optionally [add incremental identity sync](#set-up-rest-api-for-incremental-identity-sync). Give the Microsoft 365 admin the API namespace, not the full path. For **Simple** flow, skip the API setup.
+
+For both flows, complete the checks below that apply to your instance.
 
 | Task | Role |
 |------|------|
-| [Create service account and set up permissions](#create-service-account-and-set-up-permissions-to-index-items) | ServiceNow admin |
 | [Identify item count for ingestion](#identify-item-count-for-ingestion) | ServiceNow admin |
-| [Set up REST API](#set-up-rest-api) | ServiceNow admin |
-| [Set up hierarchical permissions](#set-up-hierarchical-permissions) | ServiceNow admin |
 | [Add Microsoft 365 IP address to allowlist](#add-microsoft-365-ip-address-to-the-allowlist) | ServiceNow admin/Network admin |
 | [Resolve issues with SSO configuration](#resolve-connector-setup-issues-with-servicenow-sso-configuration) | ServiceNow admin |
+
+### Step 4: Create the connection
+
+Give the Microsoft 365 admin the instance URL and the selected user criteria flow. For Advanced, also provide the API namespace from step 3. The Microsoft 365 admin can then [deploy the Catalog connector](servicenow-catalog-deployment.md#deploy-the-connector) by using the authentication method you selected in step 1.
 
 ## Configure the ServiceNow environment
 
@@ -127,6 +152,8 @@ To connect to ServiceNow and allow the ServiceNow Catalog connector to update it
 | | cmn_location\** | Read user location information. |
 | | cmn_department\** | Read user department information. |
 | | core_company\** | Read user company attributes. |
+|Support incremental identity sync (Advanced flow) | sys_audit | Detect identity-relevant changes to users and user criteria since the last crawl. |
+| | sys_audit_delete | Detect deleted users, removed role and group memberships, and deleted user criteria. |
 |Index extended table properties (optional)\*** | sys_db_object | Read extended table details. |
 | | 	sys_dictionary | 	Read extended table properties. |
 
@@ -290,9 +317,9 @@ Add the resource to the API:
 1. Make sure that **ACLs** is set to **Microsoft Copilot**. To avoid any problems with authorization, also add the **Scripted REST External Default** ACL.
 1. Choose **Submit**.
 
-To verify the setup:
+#### Verify the REST API setup
 
-1. Confirm that the **Resource Path** is: `/api/<API Namespace>/microsoft_copilot/user_criteria_v2`.
+Confirm that the **Resource Path** is: `/api/<API Namespace>/microsoft_copilot/user_criteria_v2`.
 
 The Microsoft 365 admin enters the **API Namespace** when they [deploy the ServiceNow Catalog connector](servicenow-catalog-deployment.md). In the following example, the API namespace is `abcdef`:
 
@@ -306,6 +333,30 @@ The connector sends a POST request whose body specifies the users to evaluate (`
     "user_criteria": ["<user_criteria_sys_id_1>", "<user_criteria_sys_id_2>"]
 }
 ```
+
+### Set up REST API for incremental identity sync
+
+Incremental identity sync keeps identity changes—new or removed users, role assignments, group memberships, and user criteria definitions—up to date between full crawls. It applies only to **Advanced** flow connections and requires ServiceNow auditing so that the connector can detect changes.
+
+The Catalog and Knowledge connectors use the same connector-independent `user_changes` resource. Follow [Set up REST API for incremental identity sync](servicenow-knowledge-admin-setup.md#set-up-rest-api-for-incremental-identity-sync) to add the resource and enable auditing. Add it to the same **Microsoft Copilot** scripted REST API that contains `GetAllUserCriteriaV2`; don't create another scripted REST API or API namespace.
+
+After setup, verify that the API has both resources and that the service account can call them:
+
+- `POST /api/<API Namespace>/microsoft_copilot/user_criteria_v2`
+- `GET /api/<API Namespace>/microsoft_copilot/user_changes?since=<ISO8601>&checkpoint=all`
+
+The `user_changes` response must use the single-element array contract documented in the linked procedure:
+
+```javascript
+response.setBody([{
+    changes: changes,
+    totalCount: changes.length,
+    checkpoint: checkpoint,
+    since: since
+}]);
+```
+
+Also confirm that test changes and deletions appear in `sys_audit` and `sys_audit_delete`.
 
 ### Set up hierarchical permissions
 
