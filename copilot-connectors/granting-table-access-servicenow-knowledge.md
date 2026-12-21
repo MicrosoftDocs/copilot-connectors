@@ -16,7 +16,7 @@ description: "Grant table access to a service account in ServiceNow that can be 
 
 # Grant table access to an account in ServiceNow Knowledge
 
-This article explains how to grant table access to a service account in ServiceNow Knowledge. The process involves creating a role, assigning it to a user, and configuring row-level and field-level access controls.
+Use this manual procedure for [step 2: Grant table access](servicenow-knowledge-admin-setup.md#step-2-grant-table-access) in the ServiceNow setup checklist. The process involves creating a role, assigning it to a user, and configuring row-level and field-level access controls.
 
 > [!TIP]
 > Instead of following the manual steps in this article, you can run background scripts that create the user, role, and ACLs automatically. For more information, see [Set up prerequisites using background scripts](servicenow-knowledge-setup-scripts.md).
@@ -28,12 +28,12 @@ This article explains how to grant table access to a service account in ServiceN
 
 ## Create a user
 
-To create a user:
+If you already created the connector user during [authentication setup](servicenow-knowledge-admin-setup.md#setup-checklist), use that user and skip to [Create a role](#create-a-role). Otherwise, create the service account:
 
 1. Go to **User Administration** > **Users**.
 1. Select **New** to create a new user.
 1. Fill in the user details:
-   - For the **User ID**: `microsoft.copilot`. The **User ID** is required for successful crawls.
+   - For Basic or OAuth, enter the **User ID** of the ServiceNow account the connector uses to crawl knowledge articles (for example, `microsoft.copilot`).
    - For the **First Name** and **Last Name**: `Microsoft` and `Copilot`.
    - Set **Identity Type** to `Machine`. For earlier versions of ServiceNow, check **Web service access only**.
 1. Select **Submit** to save the user.
@@ -82,6 +82,8 @@ To grant access to rows within a specific table, follow these steps:
 
 ## Verification
 
+For a machine identity, [query the target table as the connector user](servicenow-knowledge-setup-scripts.md#verify-row-level-access) instead of impersonating the user. For an account that supports impersonation:
+
 1. Impersonate the user (for example, `Microsoft Copilot`).
 1. Access the target table (for example, `sys_dictionary`) and confirm that rows are visible.
 
@@ -115,16 +117,16 @@ To grant read access to **only specific fields** (recommended least-privilege ap
 
 ## Final verification
 
-To verify access to the table:
+For a machine identity, use the same identity to repeat the [table query](servicenow-knowledge-setup-scripts.md#verify-row-level-access) that showed the missing values. For an account that supports impersonation:
 
 1. Impersonate the user (for example, `Microsoft Copilot`).
 1. Confirm that you can see both rows and field values within the target table.
 
-You successfully granted table access to a service account in ServiceNow.
+Confirm that the previously missing values are visible. If you changed a field ACL, also verify that an affected non-admin user without the connector role retains the field access they need.
 
 ## Verify service account permissions
 
-Use the **Copilot Connector Checker Tool** to confirm that all required permissions for ServiceNow Knowledge Base (KB) tables are configured correctly:
+For Basic or OAuth authentication, use the **Copilot Connector Checker Tool** to confirm that all required permissions for ServiceNow Knowledge Base (KB) tables are configured correctly:
 
 1. Open the [Copilot Connector Checker Tool](https://testconnectivity.microsoft.com/tests/CopilotServiceNowGraphConnectors/input).
 1. Choose the authentication type in the **Authentication Type** field: Basic or OAuth (recommended).
