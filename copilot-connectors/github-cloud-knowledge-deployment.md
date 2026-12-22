@@ -85,7 +85,7 @@ The following table lists the default values that are set.
 | Content  | Markdown and text files from selected repositories |
 | Sync     | Incremental crawl every 15 minutes; full crawl daily |
 
-If these settings meet your needs, continue to [Roll out](#roll-out). To change access permissions, identity mapping, content settings, or sync intervals, choose **Custom setup** and follow [Customize settings](#customize-settings-optional) before rollout.
+If these settings meet your needs, continue to [Rollout](#rollout). To change access permissions, identity mapping, content settings, or sync intervals, choose **Custom setup** and follow [Customize settings](#customize-settings-optional) before rollout.
 
 ### Rollout
 
@@ -149,7 +149,7 @@ The refresh interval determines how often your data is synced. Default values:
 
 You can change these values as needed. For more information, see [Guidelines for crawl settings](/microsoft-365/copilot/connectors/deployment-overview#guidelines-for-crawl-settings).
 
-When you finish customizing the settings, return to [Roll out](#roll-out) to create the connection.
+When you finish customizing the settings, return to [Rollout](#rollout) to create the connection.
 
 ## Related content
 
