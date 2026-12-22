@@ -6,7 +6,7 @@ manager: calvind
 audience: Admin
 ms.audience: Admin
 ms.topic: concept-article
-ms.date: 09/24/2026
+ms.date: 12/22/2026
 ms.localizationpriority: Medium
 description: "Learn about the capabilities, limitations, and use cases for the GitHub Cloud Knowledge Microsoft 365 Copilot connector."
 ---
@@ -99,20 +99,17 @@ The GitHub Cloud Knowledge connector has the following key capabilities:
 - **Indexes core repository documentation** – Crawls markdown (`.md`) and text (`.txt`) files in GitHub.com repositories, plus basic repository metadata.
 - **Integrates with Copilot** – Enables Copilot, Copilot Search, and Microsoft Search to find and use GitHub documentation. Users ask questions in natural language and get grounded answers with citations back to the source file in GitHub.
 - **Respects GitHub permissions** – The connector only shows content to users who already have access to the underlying repository in GitHub. It honors repository visibility, organization access, and team-based permissions.
-- **Configurable content scope** – Admins can choose which organizations and repositories to include during connection setup and adjust crawl frequency to match organizational needs.
+- **Configurable content scope** – The GitHub organization owner chooses which repositories the installed app can access. The Microsoft 365 admin specifies the organization when creating the connection and can adjust the crawl frequency.
 
 The GitHub Cloud Knowledge connector has the following limitations:
 
-- **GitHub Cloud only** - On-premises or self-hosted GitHub instances aren't supported. Use the GitHub Server Knowledge connector for GitHub Enterprise Server.
+- **GitHub Cloud only** - On-premises or self-hosted GitHub instances aren't supported. For a self-hosted GitHub Enterprise Server instance, use the [GitHub Server Knowledge connector](github-server-knowledge-overview.md). Its agent runs `git clone` directly against your server for higher crawl throughput.
 - **GitHub Enterprise Cloud with data residency not supported** - Organizations hosted on dedicated `*.ghe.com` domains aren't currently supported. If your organization requires support for this scenario, contact Microsoft support.
 - **Documentation files only** – Only repository metadata, markdown, and text files are indexed. Issues, pull requests, comments, and other GitHub entities aren't indexed by this connector. To index those entities, use the corresponding [GitHub Cloud Issues](github-cloud-issues-overview.md) or [GitHub Cloud Pull Requests](github-cloud-pull-requests-overview.md) connectors.
 - **30-MB file size limit** – Only markdown and text files up to 30 MB in size are supported. Larger files aren't indexed.
 - **All-public-repository organizations not supported** – For security reasons, the connector doesn't support indexing organizations where all repositories are public. To unblock this scenario, contact Microsoft support.
 - **Permission updates latency** – Changes to GitHub repository or team access aren't reflected immediately in the Copilot index. Permission updates are picked up during the next full crawl, not during incremental syncs.
 - **Identity mapping requirement** – The connector relies on matching GitHub user identities to Microsoft Entra ID accounts to enforce permissions. If GitHub user emails don't match Microsoft Entra ID user principal names (UPNs), an admin must configure an identity mapping rule.
-
-> [!NOTE]
-> If your organization requires higher crawl throughput, use the [GitHub Server Knowledge connector](github-server-knowledge-overview.md) instead. The GitHub Server Knowledge connector uses a Microsoft Graph connector agent–based model to invoke `git clone` operations directly against your GitHub Enterprise Server instance, providing improved crawl performance for large-scale organizations.
 
 ## Data types indexed from GitHub Cloud Knowledge
 
@@ -139,7 +136,7 @@ You can control permissions in the following ways:
 - **Visible to everyone option** – You can choose not to enforce per-user permissions (setting the connector to index content as **Visible to everyone**). In that case, all indexed GitHub documentation is searchable by any user in the tenant. This option works for non-confidential, public-style knowledge bases. For most scenarios, use the restricted mode so that results mirror GitHub permissions.
 
 > [!IMPORTANT]
-> When you authenticate by using OAuth (the recommended authentication method), the connector authorizes whichever GitHub account is currently signed in to your browser session. Before you start the OAuth flow, ensure you're signed in to the **correct** GitHub account - the one that has access to the organizations and repositories you intend to index. If you have multiple GitHub accounts, sign out of the others first, or use a separate browser profile or an InPrivate/incognito window to avoid accidentally authorizing the wrong account.
+> When you authenticate by using **OAuth (Recommended)**, the connector authorizes whichever GitHub account is currently signed in to your browser session. Before you select **Authorize**, ensure you're signed in as an **owner of the target GitHub organization**. Repository access alone isn't sufficient. If you have multiple GitHub accounts, sign out of the others first, or use a separate browser profile or an InPrivate/incognito window to avoid accidentally authorizing the wrong account.
 
 ## Next step
 
